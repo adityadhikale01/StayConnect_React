@@ -1,0 +1,22 @@
+.listing-grid {
+    width: min(1400px, 92%);
+    margin: 60px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .listing-grid {
+        width: 94%;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .listing-grid {
+        width: 95%;
+        gap: 20px;
+    }
+}
