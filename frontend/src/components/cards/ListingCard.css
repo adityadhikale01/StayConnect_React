@@ -20,12 +20,13 @@
 
 .listing-image-container{
     position:relative;
-    overflow:hidden;
+    
 }
 
 .listing-image{
     width:100%;
-    height:260px;
+    height:260px !important;
+    display:block;
     object-fit:cover;
     transition:.5s;
 }

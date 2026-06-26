@@ -8,7 +8,7 @@ export default function AllListings() {
 
     return (
     <>
-    <FilterBar />
+     <FilterBar /> 
     <section className="listing-grid">
       {listings.map((listing, index) => (
         <ListingCard
@@ -16,7 +16,7 @@ export default function AllListings() {
           listing={listing}
         />
       ))}
-    </section>
+     </section>
     </>
     );
 }

@@ -1,0 +1,341 @@
+.host-card{
+    width:75vw;
+    max-width:900px;
+    min-width:300px;
+
+    background:#fff;
+
+    border:1px solid #e8e8e8;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    margin:40px 0;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.host-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.host-profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.host-avatar{
+
+    width:80px;
+
+    height:80px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+.host-profile h2{
+
+    margin:0;
+
+    font-size:1.4rem;
+
+    font-weight:600;
+
+    color:#222;
+
+}
+
+.host-profile p{
+
+    margin-top:6px;
+
+    color:#777;
+
+    font-size:.95rem;
+
+}
+
+.verified-icon{
+
+    color:#2563eb;
+
+    font-size:2rem !important;
+
+}
+
+.host-divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:#ececec;
+
+}
+
+.host-stats{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:30px;
+
+}
+
+.stat{
+
+    flex:1;
+
+    text-align:center;
+
+}
+
+.stat h3{
+
+    margin:0;
+
+    font-size:1.4rem;
+
+    font-weight:600;
+
+    color:#222;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:4px;
+
+}
+
+.star{
+
+    color:#ff385c;
+
+}
+
+.stat span{
+
+    color:#777;
+
+    font-size:.9rem;
+
+}
+
+.host-description{
+
+    color:#555;
+
+    line-height:1.8;
+
+    font-size:1rem;
+
+}
+
+.contact-host-btn{
+
+    width:180px;
+
+    padding:13px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#222;
+
+    color:#fff;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.contact-host-btn:hover{
+
+    background:#000;
+
+    transform:translateY(-2px);
+
+}
+
+/* Tablet */
+
+@media(max-width:900px){
+
+.host-card{
+
+width:100%;
+
+padding:24px;
+
+}
+
+.host-stats{
+
+flex-wrap:wrap;
+
+gap:20px;
+
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.host-top{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+.host-profile{
+
+align-items:flex-start;
+
+}
+
+.host-avatar{
+
+width:70px;
+
+height:70px;
+
+}
+
+.host-profile h2{
+
+font-size:1.2rem;
+
+}
+
+.host-stats{
+
+flex-direction:column;
+
+}
+
+.stat{
+
+text-align:left;
+
+}
+
+.contact-host-btn{
+
+width:100%;
+
+}
+
+}
+
+.mobile-host-summary{
+    display:none;
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:768px){
+
+.host-card{
+
+padding:18px;
+
+}
+
+.host-top,
+.host-divider,
+.host-description,
+.host-stats,
+.contact-host-btn{
+
+display:none;
+
+}
+
+.mobile-host-summary{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+}
+
+.mobile-host-left{
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+}
+
+.mobile-host-avatar{
+
+width:48px;
+
+height:48px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+}
+
+.mobile-host-name{
+
+font-size:1rem;
+
+font-weight:600;
+
+color:#222;
+
+margin-bottom:4px;
+
+}
+
+.mobile-host-rating{
+
+font-size:.9rem;
+
+color:#666;
+
+}
+
+}

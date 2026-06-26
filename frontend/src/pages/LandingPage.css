@@ -51,7 +51,7 @@
   gap: 8px;
 }
 
-.form-group label {
+ {
   font-size: 12px;
   font-weight: 600;
   color: #333;
@@ -336,7 +336,7 @@
     padding: 12px;
   }
 
-  .form-group label {
+   {
     font-size: 11px;
   }
 

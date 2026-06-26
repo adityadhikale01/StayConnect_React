@@ -1,0 +1,95 @@
+.booking-card {
+    width: 100%;
+    max-width: 360px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+    position: sticky;
+    top: 100px;
+}
+
+.booking-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 24px;
+}
+
+.booking-price h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #222;
+}
+
+.booking-price span {
+    color: #666;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.BookingCard-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.BookingCard-form-group  {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #444;
+}
+
+.BookingCard-form-group input,
+.BookingCard-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8d8d8;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+.BookingCard-form-group input:focus,
+.BookingCard-form-group textarea:focus {
+    border-color: #2563eb;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.reserve-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.reserve-btn:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+    .booking-card {
+        max-width: 100%;
+        position: static;
+        margin-top: 24px;
+    }
+}
