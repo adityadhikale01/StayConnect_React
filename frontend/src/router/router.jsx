@@ -7,7 +7,7 @@ import Profilepage from "../pages/Profilepage.jsx";
 import LandingPage from "../pages/LandingPage.jsx";
 import AllListings from "../pages/AllListings.jsx";
 import NewListing from "../pages/NewListings.jsx";
-
+import ListingDetails from "../pages/ListingDetails.jsx";
 
 import { registerAction } from "../FormActions/registerAction.jsx";
 import { loginAction } from "../FormActions/loginAction.jsx";
@@ -48,8 +48,8 @@ const router = createBrowserRouter([
     element:<NewListing/>
   },
    {
-        path: "listings/:id",
-        element: <ListingDetails />
+    path: "listings/:id",
+    element: <ListingDetails />
       },
   {
     path:"*",

@@ -7,7 +7,7 @@ import {
   X,
   User,
 } from "lucide-react";
-import { Link, Links } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { useNavigate} from "react-router-dom";
 
 export default function Navbar() {
@@ -26,11 +26,11 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="nav-links">
+        <nav className="nav-links" >
           
-          <Link to="/">Home</Link>
-          <Link to="/listings">Listings</Link>
-          <Link to="/listings/new">Add Listing</Link>
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/listings">Listings</NavLink>
+          <NavLink to="/listings/new">Add Listing</NavLink>
           
         </nav>
 

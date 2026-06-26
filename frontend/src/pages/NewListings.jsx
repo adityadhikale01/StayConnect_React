@@ -1,5 +1,6 @@
+import ListingForm from "../components/ListingForm/ListingForm";
 export default function NewListings() {
     return (
-        <div>NewListings</div>
+        <div><ListingForm method="post" submitText="Add Listing" /></div>
     );
 }

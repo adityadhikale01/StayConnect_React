@@ -57,12 +57,13 @@
 }
 
 .nav-links a{
-    color:rgb(253, 251, 251);
+    color:white;
     text-decoration:none;
     font-size:18px;
     font-weight:500;
     position:relative;
     transition:.3s;
+    text-shadow: 0 2px 8px rgba(88, 75, 75, 0.7);
 }
 
 .nav-links a::after{
@@ -90,23 +91,27 @@
     gap:14px;
 }
 
+
+
 .icon-btn{
     width:42px;
     height:42px;
     border-radius:50%;
     border:none;
-    background:rgba(255,255,255,.14);
+    background:rgba(150, 147, 147, 0.3) !important;
     color:white;
     display:flex;
     justify-content:center;
     align-items:center;
     cursor:pointer;
     transition:.3s;
+   
 }
 
 .icon-btn:hover{
-    background:rgba(255,255,255,.25);
+    background:rgba(105, 102, 102, 0.5) !important;
     transform:translateY(-2px);
+
 }
 
 .profile-btn{
