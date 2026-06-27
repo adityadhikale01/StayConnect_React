@@ -51,13 +51,7 @@
   gap: 8px;
 }
 
- {
-  font-size: 12px;
-  font-weight: 600;
-  color: #333;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
+
 
 .form-group input,
 .form-group select {
@@ -336,9 +330,7 @@
     padding: 12px;
   }
 
-   {
-    font-size: 11px;
-  }
+   
 
   .search-button {
     grid-column: 1;

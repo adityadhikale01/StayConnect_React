@@ -1,59 +1,12 @@
 import './LandingPage.css';
-
+import Hero from '../components/Hero/Hero.jsx';
 function LandingPage() {
   return (
     <div className="landing-page">
       {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-content">
-          <h1>Your Perfect Stay Awaits</h1>
-          <p>Explore unique accommodations in stunning destinations worldwide</p>
-          
-          <form className="search-form" onSubmit={(e) => {
-            e.preventDefault();
-            console.log('Search submitted');
-          }}>
-            <div className="form-group">
-              <label htmlFor="destination">Destination</label>
-              <input 
-                id="destination"
-                type="text" 
-                placeholder="Where are you going?" 
-              />
-            </div>
-            
-            <div className="form-group">
-              <label htmlFor="checkin">Check-in</label>
-              <input 
-                id="checkin"
-                type="date" 
-              />
-            </div>
-            
-            <div className="form-group">
-              <label htmlFor="checkout">Check-out</label>
-              <input 
-                id="checkout"
-                type="date" 
-              />
-            </div>
-            
-            <div className="form-group">
-              <label htmlFor="guests">Guests</label>
-              <select id="guests">
-                <option>1 Guest</option>
-                <option>2 Guests</option>
-                <option>3 Guests</option>
-                <option>4+ Guests</option>
-              </select>
-            </div>
-            
-            <button type="submit" className="search-button">
-              Search
-            </button>
-          </form>
-        </div>
-      </section>
+     
+        <Hero />
+      
 
       {/* Featured Section */}
       <section className="featured-section">
