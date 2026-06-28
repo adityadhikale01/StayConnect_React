@@ -5,7 +5,7 @@ function ListingCard({ listing }) {
     const navigate = useNavigate();
   return (
     <article className="listing-card" 
-     onClick={() => navigate(`/listings/${listing.id}`)}>
+     onClick={() => navigate(`/listings/${listing._id}`)}>
 
       <div className="listing-image-container">
 

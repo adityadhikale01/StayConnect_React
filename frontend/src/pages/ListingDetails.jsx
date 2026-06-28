@@ -5,19 +5,24 @@ import BookingCard from "../components/cards/BookingCard";
 
 import ReviewCard from "../components/cards/ReviewCard";
 import "./ListingDetails.css";
+import { useLoaderData } from "react-router-dom";
 export default function ListingsDetail() {
+
+    const listing = useLoaderData();
+    const { title, description, image, price, location, country, category, features ,rating,reviewCount} = listing;
+    console.log(listing);
     return (
       
 <div className="listing-details-page">
 
     <ListingHeader
-    title="Suite hosted by Paradise Resorts"
-    rating={4.9}
-    reviews={234}
-    location="North Male Atoll"
-    country="Maldives"
+    title={title}
+    rating={rating}
+    reviews={reviewCount}
+    location={location}
+    country={country}
     />
-    <ListingImageBar image={ "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200"} title={"Goa"}/>
+    <ListingImageBar image={image} title={title}/>
 
        <div className="listings-details-content">
 

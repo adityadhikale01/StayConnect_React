@@ -1,6 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
-const User = require("../models/Users.js");
+const User = require("../features/user/users.js");
 
 const router = express.Router();
 
@@ -33,5 +33,6 @@ router.post("/register", async (req, res) => {
     }); 
 }
 });
+
 
 module.exports=router;

@@ -13,7 +13,8 @@ import { registerAction } from "../FormActions/registerAction.jsx";
 import { loginAction } from "../FormActions/loginAction.jsx";
 import { ProfiledataLoader } from "../loaders/ProfiledataLoader.jsx"; 
 import { AllListingsLoader } from "../loaders/AllListingsLoader.jsx";
-
+import { createListingAction } from "../FormActions/createListingAction.jsx";
+import { listingDetailsLoader } from "../loaders/ListingDetailLoader.jsx";
 
 const router = createBrowserRouter([
  {
@@ -46,11 +47,13 @@ const router = createBrowserRouter([
     loader:AllListingsLoader
   },{
     path:"listings/new",
-    element:<NewListing/>
+    element:<NewListing/>,
+    action:createListingAction,
   },
    {
     path: "listings/:id",
-    element: <ListingDetails />
+    element: <ListingDetails />,
+    loader:listingDetailsLoader
       },
   {
     path:"*",

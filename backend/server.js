@@ -1,19 +1,29 @@
-require("dotenv").config();
+import dotenv from "dotenv";
+dotenv.config();
 
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
-const bcrypt = require("bcryptjs");
-const authMiddleware =require("./middleware/authMiddleware.js");
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import bcrypt from "bcryptjs";
 
-const User=require("./models/users.js");
+
+import listingRoutes from "./features/listings/listingRoutes.js";
+import authMiddleware from "./middleware/authMiddleware.js";
+import morgan from "morgan";
+
+import User from "./features/user/users.js";
 const app = express();
 
 app.use(cors());
 
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(express.json());
+
+app.use(morgan("dev"));
+
+app.use("/listings", listingRoutes);
+
 
 app.post("/users/register", async(req,res)=>{
   

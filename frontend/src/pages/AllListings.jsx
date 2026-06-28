@@ -3,18 +3,17 @@ import ListingCard from "../components/cards/ListingCard";
 import "./AllListings.css";
 import FilterBar from "../components/filter/FilterBar";
 export default function AllListings() {
-
-    const listings = useLoaderData();
+    const { listings, filters } = useLoaderData();
 
     return (
     <>
      <FilterBar /> 
     <section className="listing-grid">
-      {listings.map((listing, index) => (
-        <ListingCard
-          key={index}
-          listing={listing}
-        />
+     { listings.map((listing) => (
+    <ListingCard
+        key={listing._id}
+        listing={listing}
+    />
       ))}
      </section>
     </>
