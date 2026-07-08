@@ -1,0 +1,154 @@
+/* ---------- Page ---------- */
+
+
+.listing-details-page {
+    width: min(1400px, 92%);
+    margin: 2rem auto 4rem;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ---------- Header ---------- */
+
+.listing-details-page > * {
+    margin-bottom: 2rem;
+}
+
+/* ---------- Main Layout ---------- */
+
+.listings-details-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+/* 75% */
+
+.listings-details-left {
+    flex: 3;
+    min-width: 0;
+}
+
+/* 25% */
+
+.listings-details-right {
+    flex: 1;
+    position: sticky;
+    top: 100px;
+}
+
+/* Make child components fill their column */
+
+.listing-details-left > * ,
+.listing-details-right > *{
+    width:100%;
+}
+
+.reviews-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+/* ---------- Tablet ---------- */
+
+@media (max-width:992px){
+
+.listings-details-content{
+
+flex-direction:column;
+
+}
+
+.listings-details-left,
+.listings-details-right{
+
+width:100%;
+
+}
+
+.listings-details-right{
+
+position:static;
+
+}
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:768px){
+
+.listings-details-page{
+
+width:95%;
+
+margin:1rem auto 3rem;
+
+}
+
+.listings-details-content{
+
+gap:1.25rem;
+
+}
+}
+
+/*delete and update button*/
+.listing-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.edit-listing-btn,
+.delete-listing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.edit-listing-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.edit-listing-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.delete-listing-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.delete-listing-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+.edit-listing-btn:active,
+.delete-listing-btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+  .listing-actions {
+    flex-direction: column;
+  }
+
+  .edit-listing-btn,
+  .delete-listing-btn {
+    width: 100%;
+  }
+}

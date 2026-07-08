@@ -1,23 +1,8 @@
-import listings from "../fakeData/listings";
-
+const API_URL = import.meta.env.VITE_API_URL;
+import { filterLogic } from "../utils/filterLogic.jsx";
 export async function AllListingsLoader({ request }) {
-    const apiUrl = import.meta.env.VITE_API_URL;
 
-    
-    const response= await fetch(`${apiUrl}/listings`, {
-    method: "GET",
-    headers: {
-        "Content-Type": "application/json",
-    }
-    });
-    if (!response.ok) {
-        throw new Error("Failed to fetch listings");
-    }
-    const result = await response.json();
-    const listings = result.listings;
-   
     const url = new URL(request.url);
-
     const params = {
         search: url.searchParams.get("search") || "",
         location: url.searchParams.get("location") || "",
@@ -28,103 +13,33 @@ export async function AllListingsLoader({ request }) {
         sort: url.searchParams.get("sort") || ""
     };
 
-    let filteredListings = [...listings];
-
-    /* ---------------- Search ---------------- */
-
-    if (params.search) {
-
-        filteredListings = filteredListings.filter((listing) => {
-
-            const value = params.search.toLowerCase();
-
-            return (
-                listing.title.toLowerCase().includes(value) ||
-                listing.location.toLowerCase().includes(value) ||
-                listing.country.toLowerCase().includes(value)
-            );
-
-        });
-
+try {
+    console.log("fetchings listings");
+    const response= await fetch(`${API_URL}/listings`, {
+    method: "GET",
+    headers: {
+        "Content-Type": "application/json",
+    },
+    
+    } );
+    if (!response.ok) {
+        throw new Error("Failed to fetch listings");
     }
-
-    /* ---------------- Landing Location ---------------- */
-
-    if (params.location) {
-
-        filteredListings = filteredListings.filter((listing) =>
-            listing.location
-                .toLowerCase()
-                .includes(params.location.toLowerCase())
-        );
-
-    }
-
-    /* ---------------- Category ---------------- */
-
-    if (params.category) {
-
-        filteredListings = filteredListings.filter(
-            (listing) => listing.category === params.category
-        );
-
-    }
-
-    /* ---------------- Country ---------------- */
-
-    if (params.country) {
-
-        filteredListings = filteredListings.filter(
-            (listing) => listing.country === params.country
-        );
-
-    }
-
-    /* ---------------- Guests ---------------- */
-
-    if (params.guests > 0) {
-
-        filteredListings = filteredListings.filter(
-            (listing) => listing.maxGuests >= params.guests
-        );
-
-    }
-
-    /* ---------------- Price ---------------- */
-
-    if (params.price > 0) {
-
-        filteredListings = filteredListings.filter(
-            (listing) => listing.price >= params.price
-        );
-
-    }
-
-    /* ---------------- Sorting ---------------- */
-
-    switch (params.sort) {
-
-        case "priceLow":
-
-            filteredListings.sort((a, b) => a.price - b.price);
-            break;
-
-        case "priceHigh":
-
-            filteredListings.sort((a, b) => b.price - a.price);
-            break;
-
-        case "rating":
-
-            filteredListings.sort((a, b) => b.rating - a.rating);
-            break;
-
-        default:
-            break;
-    }
-
+    const result = await response.json();
+    const listings = result.listings;
+    const filteredListings = filterLogic(params, listings);
+    console.log(filteredListings);
     return {
         listings: filteredListings,
         filters: params
     };
+
+} catch (error) {
+    console.log("error block", error);
+    if (error instanceof Response) {
+    throw error;
+    }
+    throw new Error("Server is currently unavailable. Please try again later.");
+  
+    }
 }

@@ -59,10 +59,16 @@ const listingSchema = new schema(
                 type: String,
             },
         ],
-
-        host: {
+         reviews: [
+        {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Review",
+        },
+        ],
+        owner: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
+            required: true,
         },
     },
     {

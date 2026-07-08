@@ -1,4 +1,7 @@
 import Listing from "./listingModel.js";
+import User from "../user/users.js";
+import mongoose from "mongoose";
+
 
  async function getAllListings(req, res) {
 
@@ -20,16 +23,57 @@ import Listing from "./listingModel.js";
 
 async function createListing(req, res) {
     
+    const {
+    title,
+    description,
+    image,
+    price,
+    location,
+    country,
+    category,
+    maxGuests,
+    features,
+    } = req.body;
+    console.log("Inside create listing function!");
+    const listing = await Listing.create({
+        title,
+        description,
+        image,
+        price,
+        location,
+        country,
+        category,
+        maxGuests,
+        features,
+        owner: req.user._id,
+    });
+
     console.log(req.body);
-    const listing = await Listing.create(req.body);
     res.status(201).json({
         success: true,
         listing,
     });
 }
-async function getListings(req, res) {
 
-    const listing = await Listing.findById(req.params.id);
+
+
+async function getListings(req, res) {
+    const { id } = req.params;
+
+    const listing = await Listing.findById(id)
+    .populate("owner","-password")
+    .populate({
+        path: "reviews",
+        populate: {
+            path: "user",
+        },
+    });
+
+
+//till here
+
+   
+   console.log(listing.owner);
     if(!listing) {
         return res.status(404).json({
             success: false,
@@ -41,4 +85,12 @@ async function getListings(req, res) {
         listing,
     });
 }
-export {getAllListings,createListing,getListings};
+
+async function updateListing(){
+
+}
+async function deleteListing(){
+
+}
+
+export {getAllListings,createListing,getListings,updateListing,deleteListing};

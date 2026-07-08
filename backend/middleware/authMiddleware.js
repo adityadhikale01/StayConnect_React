@@ -1,10 +1,11 @@
-const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken";
 
 const authMiddleware = (
   req,
   res,
   next
 ) => {
+  console.log("inside authmiddleware");
   const authHeader =
     req.headers.authorization;
 
@@ -22,10 +23,15 @@ const authMiddleware = (
       token,
       process.env.JWT_SECRET
     );
+    console.log(decoded);
 
-    req.user = decoded;
-
+    const user = {
+      id: decoded.id,
+    };
+    req.user = user;
+    console.log("User ID from token:", req.user.id);
     next();
+
   } catch (err) {
     return res.status(401).json({
       message: "Invalid token",
@@ -33,4 +39,4 @@ const authMiddleware = (
   }
 };
 
-module.exports = authMiddleware;
+export default authMiddleware;

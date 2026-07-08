@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -16,7 +16,12 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-});
 
-module.exports =
-  mongoose.model("User", userSchema);
+  role: {
+    type: String,
+    enum: ["user","host", "admin"],
+    default: "user",
+  },
+});
+const User = mongoose.model("User", userSchema);
+export default User;
