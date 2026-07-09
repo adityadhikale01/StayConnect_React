@@ -3,6 +3,7 @@ import {fetchWithAuth} from "../auth/fetchWithAuth.jsx";
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function createListingAction({ request }) {
+
   const formData = await request.formData();
   const listing = {
     title: formData.get("title"),
@@ -15,6 +16,7 @@ export async function createListingAction({ request }) {
     features: formData.getAll("features"),
    
   };
+
   console.log("Listing Data:", listing);
 try{
   const response = await fetchWithAuth(`${API_URL}/listings`, {
@@ -24,6 +26,11 @@ try{
 
   console.log(response);
 
+  if(response.status === 400){
+    const errorData = await response.json();
+    console.log("Validation Errors:", errorData.errors);
+    return errorData;
+  }
   
   if (!response.ok) {
     throw new Response("Failed to create listing", {
@@ -33,7 +40,7 @@ try{
 
   const data = await response.json();
 
-  return data;
+  return redirect(`/listings/${data.ListingId}`);
 }
 catch(error){
   if (error instanceof Response) {

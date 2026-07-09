@@ -1,17 +1,15 @@
 const API_URL = import.meta.env.VITE_API_URL;
 const token = localStorage.getItem("token");
-
+import { fetchWithAuth } from "../auth/fetchWithAuth.jsx";
 export async function listingDetailsLoader({ params, request }) {
   const { id } = params;
  console.log("token",token);
 try{
   console.log("fetchings listings");
-  const response = await fetch(`${API_URL}/listings/${id}`, {
-    headers: {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${token}`,
-     }
+  const response = await fetchWithAuth(`${API_URL}/listings/${id}`, {
+    method: "GET"
   });
+  
   if (!response.ok) {
     throw new Response("Listing not found", {
       status: response.status,

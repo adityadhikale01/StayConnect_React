@@ -4,7 +4,7 @@ import authMiddleware from "../../middleware/authMiddleware.js";
 import {WrapAsync} from "../../utils/WrapAsync.js";
 import {isListingOwner} from "./isListingOwner.js";
 
-import validateListing from "../../middleware/validateListing.js";
+import {validateListing} from "./validateListing.js";
 
 
 const router = express.Router();
@@ -12,6 +12,7 @@ const router = express.Router();
 router.get("/",WrapAsync( getAllListings));
 router.post("/",authMiddleware,validateListing,WrapAsync( createListing));
 router.get("/:id",WrapAsync( getListings));
+
 router.put(
   "/:id",
   authMiddleware,
