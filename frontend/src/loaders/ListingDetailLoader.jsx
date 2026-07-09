@@ -6,18 +6,28 @@ export async function listingDetailsLoader({ params, request }) {
  console.log("token",token);
 try{
   console.log("fetchings listings");
-  const response = await fetchWithAuth(`${API_URL}/listings/${id}`, {
+  const response = await fetch(`${API_URL}/listings/${id}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
     method: "GET"
   });
   
+  if(response.status === 404 ){ 
+    throw new Response("Listing not found", {
+      status: 404,
+    });
+  }
+
   if (!response.ok) {
     throw new Response("Listing not found", {
       status: response.status,
     });
   }
   const data = await response.json();
+  console.log("listing data", data);
   const listing = data.listing;
-
   return listing;
 }catch(error){
     if (error instanceof Response) {
