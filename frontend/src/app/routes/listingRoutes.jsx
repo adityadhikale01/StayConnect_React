@@ -7,6 +7,7 @@ import { listingDetailsLoader } from "../../loaders/ListingDetailLoader.jsx";
 
 import { createListingAction } from "../../actions/createListingAction.jsx";
 import { reviewAction } from "../../actions/createReviewAction.jsx";
+import ProtectedRoute from "../../auth/ProtectedRoute.jsx";
 
 export const listingRoutes = [
   {
@@ -16,12 +17,20 @@ export const listingRoutes = [
   },
   {
     path: "listings/new",
-    element: <NewListing />,
+    element: (
+      <ProtectedRoute>
+        <NewListing />
+      </ProtectedRoute>
+    ),
     action: createListingAction,
   },
   {
     path: "listings/:id",
-    element: <ListingDetails />,
+    element: (
+      <ProtectedRoute>
+        <ListingDetails />
+      </ProtectedRoute>
+      ),
     loader: listingDetailsLoader,
     action: reviewAction,
   },

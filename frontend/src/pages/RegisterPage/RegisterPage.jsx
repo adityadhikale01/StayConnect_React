@@ -1,10 +1,15 @@
-import { Form, useNavigation } from "react-router-dom";
+import { Form, useNavigation ,useActionData} from "react-router-dom";
 import "./RegisterPage.css";
+import ErrorBlock from "../../components/errorBlock/ErrorBlock.jsx";
 
 export default function RegisterPage() {
   const navigation = useNavigation();
+  const actionData = useActionData();
+  console.log("Action Data:", actionData); // Log the action data for debugging
 
   return (
+    <>
+    <ErrorBlock errors={actionData?.errors} />
     <div className="register-container">
       <div className="register-card">
         <h1>Create Account</h1>
@@ -52,5 +57,6 @@ export default function RegisterPage() {
         </Form>
       </div>
     </div>
+    </>
   );
 }

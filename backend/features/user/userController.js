@@ -2,15 +2,16 @@ import User from "./users.js";
 import bcrypt from "bcryptjs";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../../utils/tokenUtils.js";
 
+
 export async function loginUser(req, res) {
   
-
         const { email, password } = req.body;
 
         // validation
 
         if (!email || !password) {
             return res.status(400).json({
+                success: false,
                 message: "Email and password are required."
             });
         }
@@ -20,8 +21,9 @@ export async function loginUser(req, res) {
         const user = await User.findOne({ email });
 
         if (!user) {
-            return res.status(401).json({
-                message: "Invalid email or password."
+            return res.status(400).json({
+                success: false,
+                message: "User not found!"
             });
         }
 
@@ -33,8 +35,9 @@ export async function loginUser(req, res) {
         );
 
         if (!isMatch) {
-            return res.status(401).json({
-                message: "Invalid email or password."
+            return res.status(400).json({
+                success: false,
+                message: "Invalid  password."
             });
         }
 
@@ -67,7 +70,7 @@ export async function loginUser(req, res) {
                 role: user.role
 
             },
-            message: "Login successful",
+            message: "Login successful ! ",
             success: true
 
         });
@@ -101,4 +104,36 @@ export async function refreshAccessToken(req, res) {
     });
 
 
+}
+
+export  async function registerUser (req, res) {
+  
+    const { name, email, password } = req.body;
+    console.log(req.body);
+    const existingUser =await User.findOne({ email });
+    console.log("In Register Route");
+    //Staus code 400 indicates validation errors, so we handle it separately    
+    if (existingUser) {
+        return res.status(400).json({
+        success: false,
+        message: "User already exists with that email",
+     });
+    }
+     if(!existingUser){
+        console.log("creating user");
+        const hashedPassword = await bcrypt.hash(password, 10);
+        console.log("createing user");
+        const newUser = new User({
+            name,
+            email,
+            password: hashedPassword,
+        });
+        console.log("saveing user:",newUser); 
+        await newUser.save();
+        console.log("user save");
+        return res.status(201).json({
+            message: "User registered successfully",
+        });
+     
+      }
 }

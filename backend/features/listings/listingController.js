@@ -33,7 +33,9 @@ async function createListing(req, res) {
     category,
     maxGuests,
     features,
+    owner
     } = req.body;
+    console.log("User ID from request:", req.user.id);
     console.log("Inside create listing function!");
     const listing = await Listing.create({
         title,
@@ -45,13 +47,15 @@ async function createListing(req, res) {
         category,
         maxGuests,
         features,
-        owner: req.user._id,
+        owner
     });
 
     console.log(req.body);
     res.status(201).json({
         success: true,
         listing,
+        message: "Listing created successfully",
+        ListingId: listing._id,
     });
 }
 

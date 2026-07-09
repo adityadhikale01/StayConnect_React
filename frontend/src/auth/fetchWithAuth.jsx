@@ -25,7 +25,7 @@ export async function fetchWithAuth(
         headers,
         credentials: "include",
     });
-    console.log("First response:", response.status);
+    console.log("First response:", response);
     if (response.status !== 401) {
         return response;
     }

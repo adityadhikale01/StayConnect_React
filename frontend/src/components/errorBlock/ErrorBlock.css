@@ -1,0 +1,24 @@
+.error-block {
+  background-color: #ffeaea;
+  border: 1px solid #ff4d4f;
+  color: #a8071a;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.error-block h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.error-block ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.error-block li {
+  margin-bottom: 6px;
+}

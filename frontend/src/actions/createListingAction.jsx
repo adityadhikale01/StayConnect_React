@@ -33,7 +33,7 @@ try{
 
   const data = await response.json();
 
-  return redirect(`/listings/${data._id}`);
+  return data;
 }
 catch(error){
   if (error instanceof Response) {

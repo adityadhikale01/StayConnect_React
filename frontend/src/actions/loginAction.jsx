@@ -3,8 +3,8 @@ import { redirect } from "react-router-dom";
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function loginAction({ request }) {
-  const formData = await request.formData();
 
+  const formData = await request.formData();
   const loginData = {
     email: formData.get("email"),
     password: formData.get("password"),
@@ -23,9 +23,7 @@ export async function loginAction({ request }) {
     const data = await response.json();
     console.log("Login response:", data);
     console.log("Login response :", response);
-    if (!response.ok || !data.success) {
-      return redirect("/register");
-    }
+
     //localStorage.setItem("user", JSON.stringify(data.user));
     //localStorage.setItem("token", data.token);
 

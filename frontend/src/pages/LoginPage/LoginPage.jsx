@@ -3,6 +3,7 @@ import "./Loginpage.css";
 
 import { useEffect } from "react";
 import { useAuth } from "../../auth/useAuth.jsx";
+import ErrorBlock from "../../components/errorBlock/ErrorBlock.jsx";
 
 export default function LoginPage() {
   const navigation = useNavigation();
@@ -18,23 +19,12 @@ export default function LoginPage() {
   }
   }, [actionData, login, navigate]);
 
-/*
-useEffect(() => {
-  console.log("1. Effect started");
-  console.log("2. actionData:", actionData);
-
-  if (actionData?.success) {
-    console.log("3. Success is true");
-
-    console.log("4. About to call login");
-    login(actionData.user, actionData.accessToken);
-    navigate("/");
-  }
-}, [actionData, login, navigate]);
-*/
-
   return (
+    <>
+    <ErrorBlock messageToShow={actionData?.message} />
+    
     <div className="login-container">
+              
               {actionData?.message && (   // Display the message if it exists
                 <p className="error-message">{actionData.message}</p>
               )}
@@ -83,5 +73,6 @@ useEffect(() => {
         </p>
       </div>
     </div>
+    </>
   );
 }
