@@ -50,9 +50,9 @@ export function AuthProvider({ children }) {
         clearAuth();
 
         setCurrentUser(null);
-
+        
         setAccessToken(null);
-
+        
     }
 
     return (

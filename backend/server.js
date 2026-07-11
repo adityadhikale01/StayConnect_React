@@ -38,8 +38,6 @@ app.use("/users",userRouter);
 
 
 
-
-
 mongoose.connect(
   process.env.MONGO_URI
 );

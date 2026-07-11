@@ -6,6 +6,6 @@ import { isReviewOwner } from "./isReviewOwner.js";
 const router = express.Router({mergeParams:true});
 
 router.post("/reviews",authMiddleware,WrapAsync( createReview));
-router.delete("/reviews/:id",authMiddleware,isReviewOwner,WrapAsync( deleteReview));
+router.delete("/reviews/:reviewId",authMiddleware,isReviewOwner,WrapAsync( deleteReview));
 
 export default router;

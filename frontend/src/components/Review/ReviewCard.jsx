@@ -1,26 +1,30 @@
 import "./ReviewCard.css";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
-
+import { useAuth } from "../../auth/useAuth.jsx";
 export default function ReviewCard({
-  userName,
-  profileImage,
-  rating,
-  comment,
+  review,
   onDelete,
 }) {
+  const { currentUser } = useAuth();
+  const UserName = review.user?.name || "Anonymous";
+  const profileImage= review.user?.profileImage || "https://randomuser.me/api/portraits/women/65.jpg";
+  const comment= review.comment || "No comment provided.";
+  const rating= review.rating || 0;
+  const reviewOwner= review.user?._id || null;
+  
   return (
     <div className="review-card">
       <div className="review-header">
         <div className="review-user">
           <img
             src={profileImage}
-            alt={userName}
+            alt={UserName}
             className="review-avatar"
           />
 
           <div>
-            <h3>{userName}</h3>
+            <h3>{UserName}</h3>
 
             <div className="review-rating">
               <StarRoundedIcon className="star-icon" />
@@ -31,7 +35,7 @@ export default function ReviewCard({
       </div>
 
       <p className="review-comment">{comment}</p>
- {currentUser?.id === review.user._id && 
+ {currentUser?._id === reviewOwner && 
  (
       <div className="review-actions">
        

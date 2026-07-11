@@ -5,7 +5,6 @@ import Listing from "../listings/listingModel.js";
   const { rating, comment } = req.body;
   const { id } = req.params;
     console.log("till here");
-   
     console.log(id);
   const review = await Review.create({
     rating,
@@ -13,9 +12,10 @@ import Listing from "../listings/listingModel.js";
     listing: id,
     user: req.user.id,
   });
+  console.log(req.user.id);
 
-    const listing = await Listing.findById(id);
-
+  const listing = await Listing.findById(id);
+  console.log("review created", review);
   listing.reviews.push(review._id);
 
   const updatedListing =  await listing.save();
@@ -27,6 +27,7 @@ import Listing from "../listings/listingModel.js";
     updatedListing,
   });
 }
+
 async function deleteReview(req, res) {
   const { reviewId } = req.params;
   console.log("reach here");

@@ -1,5 +1,6 @@
-import { Form, Link, useNavigation ,useNavigate,useActionData} from "react-router-dom";
+import { Form, Link, useNavigation ,useLocation,useNavigate,useActionData} from "react-router-dom";
 import "./Loginpage.css";
+import { useSearchParams } from "react-router-dom";
 
 import { useEffect } from "react";
 import { useAuth } from "../../auth/useAuth.jsx";
@@ -10,15 +11,39 @@ export default function LoginPage() {
   const actionData = useActionData();
   const navigate = useNavigate();
   const { login } = useAuth();
-  console.log("actionData:", actionData);
 
-  useEffect(() => {
+const [searchParams] = useSearchParams();
+
+const from = searchParams.get("redirect") || "/";
+
+useEffect(() => {
+  if (!actionData?.success) return;
+
+  console.log("==============");
+  console.log("Login Success");
+  console.log("location.state", location.state);
+  console.log("from", from);
+
+  login(actionData.user, actionData.accessToken);
+
+  console.log("Navigating to:", from);
+
+  navigate(from, {
+    replace: true,
+  });
+}, [actionData]);
+
+/*
+ useEffect(() => {
   if (actionData?.success) {
     login(actionData.user, actionData.accessToken);
-    navigate("/");
-  }
-  }, [actionData, login, navigate]);
 
+    navigate(from, {
+      replace: true,
+    });
+  }
+}, [actionData, login, navigate, from]);
+*/
   return (
     <>
     <ErrorBlock messageToShow={actionData?.message} />

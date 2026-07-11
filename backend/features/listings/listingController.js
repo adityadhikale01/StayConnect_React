@@ -59,32 +59,33 @@ async function createListing(req, res) {
     });
 }
 
-
-
 async function getListings(req, res) {
     const { id } = req.params;
 
-    const listing = await Listing.findById(id)
-    .populate("owner","-password")
-    .populate({
-        path: "reviews",
-        populate: {
-            path: "user",
-        },
-    });
-
-
-//till here
-
-   
-   console.log(listing.owner);
-    if(!listing) {
-        return res.status(404).json({
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({
             success: false,
-            message: "No listing found",
+            message: "Invalid listing id",
         });
     }
-    res.status(200).json({
+
+    const listing = await Listing.findById(id)
+        .populate("owner", "-password")
+        .populate({
+            path: "reviews",
+            populate: {
+                path: "user",
+            },
+        });
+
+    if (!listing) {
+        return res.status(404).json({
+            success: false,
+            message: "Listing not found",
+        });
+    }
+
+    res.json({
         success: true,
         listing,
     });

@@ -44,22 +44,22 @@ const listingSchema = new schema(
             default: 2,
         },
 
-        rating: {
-            type: Number,
-            default: 0,
-        },
+        // rating: {
+        //     type: Number,
+        //     default: 0,
+        // },
 
-        reviewCount: {
-            type: Number,
-            default: 0,
-        },
+        // reviewCount: {
+        //     type: Number,
+        //     default: 0,
+        // },
 
         features: [
             {
                 type: String,
             },
         ],
-         reviews: [
+        reviews: [
         {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Review",

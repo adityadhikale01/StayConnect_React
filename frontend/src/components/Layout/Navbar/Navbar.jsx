@@ -6,18 +6,30 @@ import {
   Menu,
   X,
   User,
+  Form,
 } from "lucide-react";
 import { NavLink, Link } from "react-router-dom";
 import { useNavigate} from "react-router-dom";
 
 
 import { useAuth } from "../../../auth/useAuth.jsx";
-
-
+import { logoutRequest } from "../../../utils/logoutRequest.jsx";
 export default function Navbar() {
-  
-  
   const { currentUser, logout } = useAuth();
+  
+
+async function handleLogout() {
+  console.log("Logging out...");
+  try {
+    await logoutRequest();
+  } catch (err) {
+    console.error(err);
+  } finally {
+    logout(); // Clear AuthContext
+    navigate("/");
+  }
+}
+  
   const [showDropdown, setShowDropdown] = useState(false);
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,10 +57,10 @@ export default function Navbar() {
       <div className="navbar-container">
 
         {/* Logo */}
-        <a href="/" className="logo">
+        <Link to="/" className="logo">
           <div className="logo-circle">S</div>
           <span>StayConnect</span>
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="nav-links" >
@@ -61,7 +73,7 @@ export default function Navbar() {
 
         {/* Desktop Right */}
         <div className="navbar-right">
-
+          {/* Icons */}
           <button className="icon-btn">
             <Globe size={20} />
           </button>
@@ -94,9 +106,9 @@ export default function Navbar() {
 
                     <button
                       onClick={() => {
-                        logout(); // remove token & user from context
+                         // remove token & user from context
                         setShowDropdown(false);
-                        navigate("/");
+                        handleLogout();
                       }}
                     >
                       Logout
@@ -143,16 +155,20 @@ export default function Navbar() {
             <>
               <Link to="/profile">Profile</Link>
 
+
+               
               <button
                 className="mobile-logout-btn"
                 onClick={() => {
-                  logout();
-                  navigate("/");
+                 
+                  handleLogout();
                   setMenuOpen(false);
+                  
                 }}
               >
                 Logout
               </button>
+             
             </>
           ) : (
             <>

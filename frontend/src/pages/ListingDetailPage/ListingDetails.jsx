@@ -20,18 +20,15 @@ export default function ListingsDetail() {
    
     const { login, currentUser } = useAuth();
     const listing = useLoaderData();
-    
-    console.log("currentUser", currentUser);
-    console.log("listing data in component", listing);
     const { title, description, image, price, location, country, category, features } = listing;
     const reviews = listing.reviews || [];
     const ownerId = listing.owner?._id || listing.owner;
+    const owner= listing.owner || {};
     let isListingOwner = false;
     // Check if the current user is the owner of the listing
       if(currentUser && ownerId && currentUser._id === ownerId) {
         isListingOwner = true;
       }
-    console.log(reviews);
   
    const avgRateing = reviews.length > 0 ? (reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length).toFixed(1) : 0;
    const reviewCount = reviews.length;
@@ -46,7 +43,7 @@ export default function ListingsDetail() {
           {},
           {
             method: "delete",
-            action: `/reviews/${reviewId}/delete`,
+            action: `/listings/${listing._id}/reviews/${reviewId}/delete`,
           }
         );
       }
@@ -93,7 +90,7 @@ export default function ListingsDetail() {
                     <div className="listings-details-left">
 
                 <HostCard
-                hostName="Jown Snow"
+                hostName={owner.name || "John Doe"}
                 hostImage="https://images.unsplash.com/photo-1500648767791-00dcc994a43d?w=300"
                 yearsHosting={5}
                 rating={4.98}
@@ -110,21 +107,18 @@ export default function ListingsDetail() {
                     </div>
                   </div>
 
-                  <ReviewBox />
-                  
+                  <ReviewBox id={listing._id} />
+
                   <div className="reviews-grid">
                     <div className="reviews-container">
                       {reviews.length === 0 ? (
                         <p>No reviews yet.</p>
                       ) : (
                         reviews.map((review) => (
-                        <ReviewCard
-                      key={review._id}
-                      userName={review.user?.name || "Anonymous"}
-                      profileImage="https://randomuser.me/api/portraits/women/65.jpg"
-                      rating={review.rating}
-                      comment={review.comment}
-                      onDelete={() => handleDelete(review._id)}
+                      <ReviewCard
+                            review={review} 
+                            key={review._id}
+                            onDelete={() => handleDelete(review._id)}
                     />
                         ))
                       )}

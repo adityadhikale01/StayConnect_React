@@ -6,7 +6,6 @@ import { AllListingsLoader } from "../../loaders/AllListingsLoader.jsx";
 import { listingDetailsLoader } from "../../loaders/ListingDetailLoader.jsx";
 
 import { createListingAction } from "../../actions/createListingAction.jsx";
-import { reviewAction } from "../../actions/createReviewAction.jsx";
 import ProtectedRoute from "../../auth/ProtectedRoute.jsx";
 
 export const listingRoutes = [
@@ -32,6 +31,6 @@ export const listingRoutes = [
       </ProtectedRoute>
       ),
     loader: listingDetailsLoader,
-    action: reviewAction,
+  
   },
 ];
