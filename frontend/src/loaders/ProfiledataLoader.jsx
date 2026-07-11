@@ -1,24 +1,39 @@
-const token = localStorage.getItem("token");
-const API_URL = import.meta.env.VITE_API_URL;
-export async function  ProfiledataLoader() {
-try{
-const response = await fetch(
-  `${API_URL}/users/profile`,
-  {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  }
-);
-const data = await response.json();
-console.log(data);
-return data;
+import { fetchWithAuth } from "../auth/fetchWithAuth";
 
-}catch(error){
-  if (error instanceof Response) {
-    throw error;
-  }
-  // Server unreachable / network error
-  throw new Error("Server is currently unavailable. Please try again later.");
-}
+const API_URL = import.meta.env.VITE_API_URL;
+
+export async function ProfiledataLoader() {
+    try {
+        const response = await fetchWithAuth(`${API_URL}/users/profile`, {
+            method: "GET",
+        });
+
+        // If refresh failed, fetchWithAuth already redirected.
+        if (!response) return null;
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Response(data.message || "Failed to load profile.", {
+                status: response.status,
+                statusText: response.statusText,
+            });
+        }
+       
+        return {
+            user: data.user,
+            listings: data.listings,
+            hostStats: data.hostStats,
+        };
+    } catch (error) {
+        console.error("Profile Loader Error:", error);
+
+        if (error instanceof Response) {
+            throw error;
+        }
+
+        throw new Error(
+            "Unable to connect to the server. Please try again later."
+        );
+    }
 }

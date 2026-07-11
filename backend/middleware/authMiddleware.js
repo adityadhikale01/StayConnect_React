@@ -5,7 +5,7 @@ const authMiddleware = (
   res,
   next
 ) => {
-  console.log("inside authmiddleware");
+  console.log("Inside authmiddleware");
   const authHeader =
     req.headers.authorization;
 
@@ -23,7 +23,7 @@ const authMiddleware = (
       token,
       process.env.ACCESS_TOKEN_SECRET
     );
-    console.log(decoded);
+  
 
     const user = {
       id: decoded.id,

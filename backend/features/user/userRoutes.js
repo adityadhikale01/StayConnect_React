@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import authMiddleware from "../../middleware/authMiddleware.js";
 import validateUser from "./validateUser.js";
 import  {WrapAsync}  from "../../utils/WrapAsync.js";
-import { loginUser,refreshAccessToken,registerUser,logoutUser } from "./userController.js";
+import { loginUser,refreshAccessToken,registerUser,logoutUser,getProfile } from "./userController.js";
 
 const router = express.Router();
 
@@ -18,14 +18,7 @@ router.post("/refresh",WrapAsync( refreshAccessToken));
 router.get(
   "/profile",
   authMiddleware,
-  async (req, res) => {
-
-    const user = await User.findById(
-      req.user.id
-    );
-
-    res.json(user);
-  }
+  WrapAsync(getProfile)
 );
 
 

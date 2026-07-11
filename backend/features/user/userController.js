@@ -1,7 +1,8 @@
 import User from "./users.js";
 import bcrypt from "bcryptjs";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../../utils/tokenUtils.js";
-
+import calculateHostStats from "../../utils/HostStats.js";
+import Listing from "../listings/listingModel.js";
 
 export async function loginUser(req, res) {
   
@@ -47,8 +48,16 @@ export async function loginUser(req, res) {
 
         const refreshToken = generateRefreshToken(user);
 
-        // cookie
+        // cookie for production 
+        res.cookie("refreshToken", refreshToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+          });
 
+
+        //dev ok
         res.cookie("refreshToken", refreshToken, {
 
         });
@@ -100,6 +109,8 @@ export async function refreshAccessToken(req, res) {
     const accessToken = generateAccessToken(user);
 
     return res.status(200).json({
+      message: "Access token refreshed successfully",
+      success: true,    
       accessToken,
     });
 
@@ -149,4 +160,35 @@ export function logoutUser(req, res) {
     success: true,
     message: "Logged out successfully.",
   });
+}
+
+
+
+export async function getProfile(req, res) {
+  
+        const userId = req.user.id;
+
+        const user = await User.findById(userId).select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found.",
+            });
+        }
+
+        const listings = await Listing.find({
+                            owner: userId,
+                        }).populate("reviews");
+
+       const hostStats = calculateHostStats(listings);
+        console.log("hostStats", hostStats);
+        res.status(200).json({
+            success: true,
+            message: "Profile fetched successfully.",
+            user,
+            listings,
+            hostStats,
+        });
+  
 }

@@ -1,0 +1,53 @@
+. Backend syntax checks passed for the main server/controllers. 
+The bigger issues are app-level security and functionality.
+Findings
+Refresh token cookie is not protected
+[userController.js (line 52)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/features/user/userController.js:52)
+res.cookie("refreshToken", refreshToken, {}) sets no httpOnly, secure, sameSite, or maxAge. This is the biggest security issue. The refresh token should not be readable by JS, and cookie behavior should match logout options.
+Suggested shape:
+res.cookie("refreshToken", refreshToken, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
+
+Access token is stored in localStorage
+[authStorage.jsx (line 6)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/frontend/src/auth/authStorage.jsx:6)
+This works, but it is vulnerable if any XSS happens. For a learning project it is common, but for stronger security you would keep tokens in httpOnly cookies or at least reduce token lifetime and remove token logging.
+
+Sensitive/debug data is logged
+[fetchWithAuth.jsx (line 15)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/frontend/src/auth/fetchWithAuth.jsx:15), [userController.js (line 112)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/features/user/userController.js:112), [authMiddleware.js (line 26)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/middleware/authMiddleware.js:26)
+Tokens, decoded JWTs, request bodies, and user objects are printed. Remove these before real use. Logging newUser may include hashed password.
+
+Profile page likely fails after login
+[ProfiledataLoader.jsx (line 1)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/frontend/src/loaders/ProfiledataLoader.jsx:1)
+Your auth storage saves accessToken, but this loader reads localStorage.getItem("token"). That means /users/profile may send Bearer null. Use getAccessToken() or fetchWithAuth().
+
+Listing update/delete routes exist but do nothing
+[listingController.js (line 94)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/features/listings/listingController.js:94)
+updateListing() and deleteListing() are empty. The routes are wired, owner checks run, but the response will hang or finish incorrectly because no response is sent.
+
+Creating reviews has no request validation and can crash
+[reviewController.js (line 5)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/features/reviews/reviewController.js:5)
+rating, comment, and listing id are trusted directly. If the listing id is invalid or not found, listing.reviews.push(...) can throw. Add Joi validation and check Listing.findById(id) before creating the review.
+
+Deleting a review leaves stale review ids inside listings
+[reviewController.js (line 34)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/features/reviews/reviewController.js:34)
+The review document is deleted, but its _id is not pulled from Listing.reviews. Listing details can later contain broken review references.
+
+Profile endpoint returns password hash
+[userRoutes.js (line 23)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/features/user/userRoutes.js:23)
+User.findById(req.user.id) returns the full user, including password. Use .select("-password").
+
+Login reveals whether an email exists
+[userController.js (line 26)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/features/user/userController.js:26)
+Returning "User not found!" vs "Invalid password" makes account enumeration easier. Use one generic message like "Invalid email or password".
+
+Architecture issue: duplicated DB connection
+   [server.js (line 41)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/server.js:41), [db.js (line 1)](C:/Users/ashwi/OneDrive/Desktop/uday sigma8..0/StayConnect_React/backend/config/db.js:1)
+
+   You have a connectDB() helper but server.js connects directly. Pick one pattern, preferably connectDB() with error handling.
+Verification
+Backend syntax checks passed for server.js, userController.js, listingController.js, and reviewController.js.
+Frontend npm.cmd run build and npm.cmd run lint could not run because node_modules is missing, so vite and eslint are not installed locally. Dependency audit still worked from the lockfiles and showed no known vulnerabilities.

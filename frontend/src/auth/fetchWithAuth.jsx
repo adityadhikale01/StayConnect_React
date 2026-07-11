@@ -4,62 +4,59 @@ import {
     clearAuth,
 } from "../auth/authStorage";
 
-import { refreshToken } from "./authApi.jsx";
+import { refreshToken } from "./authApi";
 
-export async function fetchWithAuth(
-    url,
-    options = {}
-) {
-
+export async function fetchWithAuth(url, options = {}) {
     let accessToken = getAccessToken();
-    console.log("Access Token:", accessToken);
-    const headers = {
-        ...options.headers,
-        Authorization: `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-    };
-//This request trigger if the old accesstoken is valid 
 
-    let response = await fetch(url, {
-        ...options,
-        headers,
-        credentials: "include",
-    });
-    console.log("First response:", response);
+    const makeRequest = (token) =>
+        fetch(url, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...options.headers,
+                Authorization: `Bearer ${token}`,
+            },
+            credentials: "include",
+        });
+
+    // First request
+    let response = await makeRequest(accessToken);
+
+    // Access token is still valid
     if (response.status !== 401) {
+        if (!response.ok) {
+            throw response;
+        }
         return response;
     }
-// If above request fail then this request trigger
-//i.e. if the old access token is expired then this request will trigger to get new access token using refresh token
-    console.log("Access token expired");
-    const refresh = await refreshToken();
-    console.log("Refresh result:", refresh);
-    if (!refresh) {
 
+    console.log("Access token expired. Refreshing...");
+
+    // Try refreshing the token
+    const refresh = await refreshToken();
+
+    if (!refresh) {
         clearAuth();
 
+        // Redirect to login
         window.location.href = "/login";
 
-        return;
+        throw new Response(null, {
+            status: 401,
+            statusText: "Session expired. Please login again.",
+        });
     }
-    console.log("Refresh:", refresh);
+
+    // Save new access token
     saveAccessToken(refresh.accessToken);
 
-    accessToken = refresh.accessToken;
-//we have completed the refreshtoken flow
-    response = await fetch(url, {
+    // Retry original request
+    response = await makeRequest(refresh.accessToken);
 
-        ...options,
-
-        headers: {
-
-            ...options.headers,
-
-            Authorization: `Bearer ${accessToken}`,
-        },
-
-        credentials: "include",
-    });
+    if (!response.ok) {
+        throw response;
+    }
 
     return response;
 }
