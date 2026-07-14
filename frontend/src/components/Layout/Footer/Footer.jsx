@@ -1,95 +1,130 @@
 import "./Footer.css";
 import {
-  Facebook,
-  Instagram,
-  Twitter,
-  Linkedin,
-  Mail,
-  Phone,
-  MapPin,
+    MapPin,
+    Mail,
+    Phone,
 } from "lucide-react";
+import {
+    FaFacebookF,
+    FaInstagram,
+    FaTwitter,
+    FaLinkedinIn,
+} from "react-icons/fa6";
+import { Link } from "react-router-dom";
 
 function Footer() {
-  return (
-    <footer className="footer">
+    return (
+        <footer className="footer">
+            <div className="container">
 
-      <div className="footer-container">
+                <div className="footer-grid">
 
-        {/* Company */}
+                    {/* Brand */}
 
-        <div className="footer-section">
-          <div className="footer-logo">
-            <div className="logo-circle">S</div>
-            <h2>StayConnect</h2>
-          </div>
+                    <div className="footer-brand">
 
-          <p>
-            Discover unique stays across the world. From cozy apartments
-            to luxury villas, StayConnect helps travelers find their
-            perfect destination.
-          </p>
+                        <h2>StayConnect</h2>
 
-          <div className="social-links">
-            <a href="#"><Facebook size={20} /></a>
-            <a href="#"><Instagram size={20} /></a>
-            <a href="#"><Twitter size={20} /></a>
-            <a href="#"><Linkedin size={20} /></a>
-          </div>
-        </div>
+                        <p>
+                            Discover unique stays, connect with trusted
+                            hosts, and explore unforgettable destinations
+                            across India.
+                        </p>
 
-        {/* Explore */}
+                        <div className="social-links">
 
-        <div className="footer-section">
-          <h3>Explore</h3>
+                            <a href="#">
+                                <FaFacebookF size={20} />
+                            </a>
 
-          <a href="/">Home</a>
-          <a href="/listings">Listings</a>
-          <a href="/destinations">Destinations</a>
-          <a href="/about">About Us</a>
-        </div>
+                            <a href="#">
+                                <FaInstagram size={20} />
+                            </a>
 
-        {/* Support */}
+                            <a href="#">
+                                <FaTwitter size={20} />
+                            </a>
 
-        <div className="footer-section">
-          <h3>Support</h3>
+                            <a href="#">
+                                <FaLinkedinIn size={20} />
+                            </a>
 
-          <a href="/">Help Center</a>
-          <a href="/">Privacy Policy</a>
-          <a href="/">Terms & Conditions</a>
-          <a href="/">FAQs</a>
-        </div>
+                        </div>
 
-        {/* Contact */}
+                    </div>
 
-        <div className="footer-section">
+                    {/* Explore */}
 
-          <h3>Contact</h3>
+                    <div className="footer-links">
 
-          <div className="contact-item">
-            <Mail size={18} />
-            <span>support@stayconnect.com</span>
-          </div>
+                        <h3>Explore</h3>
 
-          <div className="contact-item">
-            <Phone size={18} />
-            <span>+91 98765 43210</span>
-          </div>
+                        <Link to="/">Home</Link>
 
-          <div className="contact-item">
-            <MapPin size={18} />
-            <span>Nashik, Maharashtra</span>
-          </div>
+                        <Link to="/listings">
+                            Listings
+                        </Link>
 
-        </div>
+                        <Link to="/listings/new">
+                            List Your Property
+                        </Link>
 
-      </div>
+                    </div>
 
-      <div className="footer-bottom">
-        © {new Date().getFullYear()} StayConnect. All rights reserved.
-      </div>
+                    {/* Company */}
 
-    </footer>
-  );
+                    <div className="footer-links">
+
+                        <h3>Company</h3>
+
+                        <Link to="/about">
+                            About
+                        </Link>
+
+                        <Link to="/contact">
+                            Contact
+                        </Link>
+
+                        <Link to="/privacy">
+                            Privacy Policy
+                        </Link>
+
+                    </div>
+
+                    {/* Contact */}
+
+                    <div className="footer-contact">
+
+                        <h3>Contact</h3>
+
+                        <p>
+                            <MapPin size={18} />
+                            Pune, Maharashtra
+                        </p>
+
+                        <p>
+                            <Mail size={18} />
+                            support@stayconnect.com
+                        </p>
+
+                        <p>
+                            <Phone size={18} />
+                            +91 9876543210
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div className="footer-bottom">
+
+                    © {new Date().getFullYear()} StayConnect • Built with MERN Stack
+
+                </div>
+
+            </div>
+        </footer>
+    );
 }
 
 export default Footer;

@@ -23,11 +23,9 @@ export async function fetchWithAuth(url, options = {}) {
     // First request
     let response = await makeRequest(accessToken);
 
-    // Access token is still valid
+    // Access token is still valid or the API returned a non-auth error.
+    // Let loaders/actions decide how to display validation and server errors.
     if (response.status !== 401) {
-        if (!response.ok) {
-            throw response;
-        }
         return response;
     }
 
@@ -53,10 +51,6 @@ export async function fetchWithAuth(url, options = {}) {
 
     // Retry original request
     response = await makeRequest(refresh.accessToken);
-
-    if (!response.ok) {
-        throw response;
-    }
 
     return response;
 }

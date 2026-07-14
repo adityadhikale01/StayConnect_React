@@ -11,6 +11,7 @@ import reviewRoutes from "./features/reviews/reviewRouter.js";
 import listingRoutes from "./features/listings/listingRoutes.js";
 import userRouter from "./features/user/userRoutes.js"
 import adminRouter from "./features/admin/adminRoute.js"
+import Listing from "./features/listings/listingModel.js";
 import { WrapAsync } from "./utils/WrapAsync.js";
 import morgan from "morgan";
 
@@ -33,9 +34,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
 
 
-app.use("/", WrapAsync(async (req, res, next) => {
-      let featuredDestinations=[];
-      
+app.get("/home", WrapAsync(async (req, res) => {
+  const featuredDestinations = await Listing.find().limit(6);
+
+  res.status(200).json({
+    success: true,
+    listing: featuredDestinations,
+    listings: featuredDestinations,
+  });
 }));
 
 app.use("/listings", listingRoutes);
@@ -52,4 +58,4 @@ app.listen(3000, () => {
   console.log(
     "Server Running on port 3000"
   );
-});   
+});

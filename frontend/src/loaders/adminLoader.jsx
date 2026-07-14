@@ -11,8 +11,16 @@ export async function adminLoader() {
                             );
                             
         console.log("response", response);
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Response(data.message || "Unable to load admin dashboard.", {
+                status: response.status,
+                statusText: response.statusText,
+            });
+        }
        
-        return await response.json();
+        return data;
     } catch (error) {
         if (error instanceof Response) {
             throw error;
