@@ -1,0 +1,220 @@
+.table-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:1.5rem;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+    border:1px solid #ececec;
+}
+
+.table-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:1.5rem;
+}
+
+.table-header h2{
+
+    margin:0;
+
+    color:#1f2937;
+}
+
+.table-header span{
+
+    color:#6b7280;
+}
+
+.table-wrapper{
+
+    overflow-x:auto;
+}
+
+.users-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+.users-table th{
+
+    text-align:left;
+
+    padding:1rem;
+
+    background:#f8f9fa;
+
+    color:#6b7280;
+
+    font-weight:600;
+}
+
+.users-table td{
+
+    padding:1rem;
+
+    border-bottom:1px solid #ececec;
+}
+
+.users-table tbody tr{
+
+    transition:.2s;
+}
+
+.users-table tbody tr:hover{
+
+    background:#fafafa;
+}
+
+.user-cell{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.avatar{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+}
+
+.avatar-placeholder{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:#ff385c;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:700;
+}
+
+.role{
+
+    display:inline-block;
+
+    padding:.4rem .8rem;
+
+    border-radius:999px;
+
+    font-size:.85rem;
+
+    font-weight:600;
+}
+
+.role.user{
+
+    background:#dbeafe;
+
+    color:#2563eb;
+}
+
+.role.host{
+
+    background:#dcfce7;
+
+    color:#16a34a;
+}
+
+.role.admin{
+
+    background:#fee2e2;
+
+    color:#dc2626;
+}
+
+/* ---------------- Mobile ---------------- */
+
+@media (max-width:768px){
+
+.users-table thead{
+
+    display:none;
+}
+
+.users-table,
+.users-table tbody,
+.users-table tr,
+.users-table td{
+
+    display:block;
+
+    width:100%;
+}
+
+.users-table tr{
+
+    border:1px solid #ececec;
+
+    border-radius:14px;
+
+    margin-bottom:1rem;
+
+    padding:.8rem;
+}
+
+.users-table td{
+
+    border:none;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:.6rem 0;
+}
+
+.users-table td::before{
+
+    content:attr(data-label);
+
+    font-weight:600;
+
+    color:#6b7280;
+}
+
+.user-cell{
+
+    justify-content:flex-end;
+}
+
+.table-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:.3rem;
+}
+
+}

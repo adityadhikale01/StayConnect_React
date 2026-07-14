@@ -10,7 +10,7 @@ import cookieParser from "cookie-parser";
 import reviewRoutes from "./features/reviews/reviewRouter.js";
 import listingRoutes from "./features/listings/listingRoutes.js";
 import userRouter from "./features/user/userRoutes.js"
-
+import adminRouter from "./features/admin/adminRoute.js"
 
 import morgan from "morgan";
 
@@ -35,7 +35,7 @@ app.use(morgan("dev"));
 app.use("/listings", listingRoutes);
 app.use("/listings/:id", reviewRoutes);
 app.use("/users",userRouter);
-
+app.use("/admin",adminRouter);
 
 
 mongoose.connect(

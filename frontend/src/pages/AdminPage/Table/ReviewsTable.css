@@ -1,0 +1,198 @@
+.reviews-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.reviews-table th{
+
+    background:#f8f9fa;
+
+    color:#6b7280;
+
+    text-align:left;
+
+    padding:1rem;
+
+    font-weight:600;
+}
+
+.reviews-table td{
+
+    padding:1rem;
+
+    border-bottom:1px solid #ececec;
+
+    vertical-align:middle;
+}
+
+.reviews-table tbody tr{
+
+    transition:.25s;
+}
+
+.reviews-table tbody tr:hover{
+
+    background:#fafafa;
+}
+
+/* ---------- User ---------- */
+
+.review-user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.review-avatar{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:#ff385c;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:700;
+
+    flex-shrink:0;
+}
+
+.review-name{
+
+    display:block;
+
+    font-weight:600;
+
+    color:#111827;
+}
+
+.review-email{
+
+    display:block;
+
+    color:#6b7280;
+
+    font-size:.85rem;
+}
+
+/* ---------- Rating ---------- */
+
+.rating-badge-forReview{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    padding:.35rem .8rem;
+
+    background:#fff7ed;
+
+    color:#f59e0b;
+
+    border-radius:999px;
+
+    font-weight:600;
+}
+
+/* ---------- Comment ---------- */
+
+.review-comment{
+
+    display:-webkit-box;
+
+    -webkit-line-clamp:2;
+
+    -webkit-box-orient:vertical;
+
+    overflow:hidden;
+
+    color:#374151;
+
+    max-width:320px;
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:768px){
+
+.reviews-table thead{
+
+    display:none;
+}
+
+.reviews-table,
+.reviews-table tbody,
+.reviews-table tr,
+.reviews-table td{
+
+    display:block;
+
+    width:100%;
+}
+
+.reviews-table tr{
+
+    border:1px solid #ececec;
+
+    border-radius:16px;
+
+    margin-bottom:1rem;
+
+    padding:1rem;
+
+    background:white;
+}
+
+.reviews-table td{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    border:none;
+
+    padding:.7rem 0;
+
+    gap:1rem;
+}
+
+.reviews-table td::before{
+
+    content:attr(data-label);
+
+    font-weight:600;
+
+    color:#6b7280;
+
+    flex-shrink:0;
+}
+
+.review-user{
+
+    justify-content:flex-end;
+
+    max-width:70%;
+}
+
+.review-comment{
+
+    max-width:65%;
+}
+
+}

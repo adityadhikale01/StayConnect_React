@@ -8,7 +8,7 @@ import ListingCard from "../../components/cards/ListingCard/ListingCard.jsx";
 export default function ProfilePage() {
     
     const { user, listings, hostStats } = useLoaderData();
-    console.log(user, listings, hostStats);
+   
     let totalReviews = hostStats.totalReviews;
     let averageRating = hostStats.averageRating;
     return (

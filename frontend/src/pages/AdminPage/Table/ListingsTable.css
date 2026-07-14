@@ -1,0 +1,202 @@
+.listings-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.listings-table th {
+    background: #f8f9fa;
+    color: #6b7280;
+    text-align: left;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.listings-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #ececec;
+    vertical-align: middle;
+}
+
+.listings-table tbody tr {
+    transition: .25s ease;
+}
+
+.listings-table tbody tr:hover {
+    background: #fafafa;
+}
+
+/* ---------- Listing ---------- */
+
+.listing-cell {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.listing-image {
+    width: 400px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.listing-info {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.listing-title {
+    font-weight: 600;
+    color: #111827;
+}
+
+.listing-id {
+    font-size: .8rem;
+    color: #9ca3af;
+}
+
+/* ---------- Owner ---------- */
+
+.owner-cell {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+
+.owner-name {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* ---------- Role ---------- */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+
+    padding: .3rem .7rem;
+
+    border-radius: 999px;
+
+    font-size: .75rem;
+
+    font-weight: 600;
+
+    text-transform: capitalize;
+}
+
+.role-badge.user {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.role-badge.host {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.role-badge.admin {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ---------- Category ---------- */
+
+.category-badge {
+    display: inline-block;
+
+    padding: .35rem .8rem;
+
+    border-radius: 999px;
+
+    background: #fff7ed;
+
+    color: #ea580c;
+
+    font-size: .8rem;
+
+    font-weight: 600;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:768px){
+
+    .listings-table thead{
+        display:none;
+    }
+
+    .listings-table,
+    .listings-table tbody,
+    .listings-table tr,
+    .listings-table td{
+        display:block;
+        width:100%;
+    }
+
+    .listings-table tr{
+
+        border:1px solid #ececec;
+
+        border-radius:16px;
+
+        margin-bottom:1rem;
+
+        padding:1rem;
+
+        background:#fff;
+    }
+
+    .listings-table td{
+
+        display:flex;
+
+        justify-content:space-between;
+
+        align-items:center;
+
+        border:none;
+
+        padding:.7rem 0;
+
+        gap:1rem;
+    }
+
+    .listings-table td::before{
+
+        content:attr(data-label);
+
+        font-weight:600;
+
+        color:#6b7280;
+
+        flex-shrink:0;
+    }
+
+    .listing-cell{
+
+        justify-content:flex-end;
+
+        max-width:70%;
+    }
+
+    .listing-image{
+
+        width:65px;
+
+        height:50px;
+    }
+
+    .listing-title{
+
+        font-size:.95rem;
+    }
+
+    .owner-cell{
+        align-items:flex-end;
+    }
+
+}

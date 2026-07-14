@@ -33,6 +33,21 @@ const userSchema = Joi.object({
       "string.pattern.base":
         "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character",
     }),
+
+    avatar: Joi.string()
+        .uri()
+        .allow(null, "")
+        .optional()
+        .messages({
+            "string.uri": "Avatar must be a valid URL.",
+        }),
+
+    role: Joi.string()
+        .valid("user", "host", "admin")
+        .default("user")
+        .messages({
+            "any.only": "Role must be user, host, or admin.",
+        }),
 });
 
 

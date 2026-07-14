@@ -8,7 +8,7 @@ import { refreshToken } from "./authApi";
 
 export async function fetchWithAuth(url, options = {}) {
     let accessToken = getAccessToken();
-
+    
     const makeRequest = (token) =>
         fetch(url, {
             ...options,
