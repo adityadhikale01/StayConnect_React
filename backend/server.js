@@ -11,7 +11,7 @@ import reviewRoutes from "./features/reviews/reviewRouter.js";
 import listingRoutes from "./features/listings/listingRoutes.js";
 import userRouter from "./features/user/userRoutes.js"
 import adminRouter from "./features/admin/adminRoute.js"
-
+import { WrapAsync } from "./utils/WrapAsync.js";
 import morgan from "morgan";
 
 const app = express();
@@ -31,6 +31,12 @@ app.use(express.urlencoded({ extended: true }));
 
 
 app.use(morgan("dev"));
+
+
+app.use("/", WrapAsync(async (req, res, next) => {
+      let featuredDestinations=[];
+      
+}));
 
 app.use("/listings", listingRoutes);
 app.use("/listings/:id", reviewRoutes);

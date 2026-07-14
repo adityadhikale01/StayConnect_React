@@ -1,6 +1,10 @@
 import './LandingPage.css';
 import Hero from '../../components/Listing/Hero/Hero.jsx';
+import {useLoaderData} from 'react-router-dom';
+import FeaturedSection from '../../components/Listing/featuredListings/FeaturedSection.jsx';
+
 function LandingPage() {
+  
   return (
     <div className="landing-page">
       {/* Hero Section */}
@@ -9,20 +13,10 @@ function LandingPage() {
       
 
       {/* Featured Section */}
-      <section className="featured-section">
-        <div className="container">
-          <h2>Featured Destinations</h2>
-          <div className="destinations-grid">
-            {['Paris', 'Tokyo', 'New York', 'Barcelona', 'Dubai', 'Sydney'].map((city, index) => (
-              <div key={index} className="destination-card">
-                <div className="destination-image">📍</div>
-                <h3>{city}</h3>
-                <p>{Math.floor(Math.random() * 500) + 100} properties</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* <section className="featured-section">
+        <FeaturedSection featuredDestinations={featuredDestinations} />
+      </section> */}
+      <FeaturedSection />
 
       {/* CTA Section */}
       <section className="cta-section">
