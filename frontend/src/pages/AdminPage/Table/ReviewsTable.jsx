@@ -2,6 +2,8 @@ import "./ReviewsTable.css";
 import { Star } from "lucide-react";
 
 function ReviewsTable({ reviews }) {
+   
+    
     return (
         <section className="table-card">
 
@@ -55,8 +57,8 @@ function ReviewsTable({ reviews }) {
                                 </td>
 
                                 <td data-label="Listing">
-                                    {review.listing.title} <br />
-                                    <span>{review.listing._id}</span>
+                                    {review.listing.title || "Unknown"} <br />
+                                    <span>{review.listing._id || "Unknown"}</span>
                                 </td>
 
                                 <td data-label="Rating">
