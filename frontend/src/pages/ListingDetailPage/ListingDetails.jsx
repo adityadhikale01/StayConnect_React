@@ -7,19 +7,19 @@ import ReviewCard from "../../components/Review/ReviewCard.jsx";
 import ReviewBox from "../../components/Review/ReviewForm.jsx";
 import "./ListingDetails.css";
 
-import { useLoaderData,Link,useSubmit} from "react-router-dom";
+import { useLoaderData,useRouteLoaderData,useNavigate,Link,useSubmit} from "react-router-dom";
 
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 
 import { useAuth } from "../../auth/useAuth.jsx";
-
-
-
+import ErrorBlock from "../../components/errorBlock/ErrorBlock.jsx";
+import { fetchWithAuth } from "../../auth/fetchWithAuth.jsx";
+import AminitiesSection from "../../components/Listing/aminities/AminitiesSection.jsx";
 export default function ListingsDetail() {
-   
+    const listing = useRouteLoaderData("listing-details");
+    //const listing = useLoaderData(); we dont use this because we want to use useRouteLoaderData accessing it from index route
     const { login, currentUser } = useAuth();
-    const listing = useLoaderData();
     const { title, description, image, price, location, country, category, features } = listing;
     const reviews = listing.reviews || [];
     const ownerId = listing.owner?._id || listing.owner;
@@ -47,11 +47,39 @@ export default function ListingsDetail() {
           }
         );
       }
+    let message;
+    const navigate = useNavigate();  
+    async  function handleListingDelete() {
+      try{
+        if (!window.confirm("Are you sure you want to delete this listing?")) {
+          return;
+        }
+        console.log("listing._id", listing._id);
+        const API_URL = import.meta.env.VITE_API_URL;
+        const response =await fetchWithAuth(`${API_URL}/listings/${listing._id}`, {
+          method: "DELETE",
+        });
+        console.log(response);
+          console.log("1");
+        if (response.ok) {
+          console.log("ok");
+              navigate("/profile");
+        }
+        console.log("2");
+        if (!response.ok) {
+        message=response.message;
+        }          
+      }catch(error){
+        throw new error(error);
+
+      }
+    }
 
     return (
-                  
+            <>
+            <ErrorBlock errors={listing?.errors} messageToShow={message} />
             <div className="listing-details-page">
-
+              <div className="listing-details-page-hero">
                 <ListingHeader
                 title={title}
                 rating={avgRateing}
@@ -60,7 +88,7 @@ export default function ListingsDetail() {
                 country={country}
                 />
                 <ListingImageBar image={image} title={title}/>
-
+              </div>
               {isListingOwner && 
               (
                 <div className="listing-actions">
@@ -76,7 +104,7 @@ export default function ListingsDetail() {
 
                     <button
                       className="delete-listing-btn"
-                      onClick={handleDelete}
+                      onClick={handleListingDelete}
                     >
                     <DeleteOutlineRoundedIcon fontSize="small" />
                     Delete Listing
@@ -99,6 +127,12 @@ export default function ListingsDetail() {
 
             />  
 
+            <div className="listing-description">
+                <h2>Description</h2>
+                <p>{description}</p>
+            </div>
+
+            <AminitiesSection features={features} />
                     </div>
                     <div className="listings-details-right">
 
@@ -108,7 +142,7 @@ export default function ListingsDetail() {
                   </div>
 
                   <ReviewBox id={listing._id} />
-
+                  <h2>Reviews ({reviews.length})</h2>
                   <div className="reviews-grid">
                     <div className="reviews-container">
                       {reviews.length === 0 ? (
@@ -126,5 +160,6 @@ export default function ListingsDetail() {
                   </div>
 
             </div>
+            </>
     );
 }

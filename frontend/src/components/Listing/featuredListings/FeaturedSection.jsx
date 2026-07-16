@@ -3,35 +3,45 @@ import "./FeaturedSection.css";
 
 const featuredDestinations = [
     {
-        name: "Goa",
-        image:
-            "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
-    },
-    {
-        name: "Manali",
-        image:
-            "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
-    },
-    {
-        name: "Jaipur",
-        image:
-            "https://images.unsplash.com/photo-1477587458883-47145ed94245",
-    },
-    {
-        name: "Munnar",
-        image:
-            "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
-    },
-    {
-        name: "Udaipur",
-        image:
-            "https://images.unsplash.com/photo-1599661046289-e31897846e41",
-    },
-    {
-        name: "Rishikesh",
-        image:
-            "https://images.unsplash.com/photo-1469474968028-56623f02e42e",
-    },
+    name: "Goa",
+    image:
+      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
+  },
+  {
+    name: "Manali",
+    image:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+  },
+  {
+    name: "Jaipur",
+    image:
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245",
+  },
+  {
+    name: "Munnar",
+    image:
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+  },
+  {
+    name: "Udaipur",
+    image:
+      "https://images.unsplash.com/photo-1599661046289-e31897846e41",
+  },
+  {
+    name: "Rishikesh",
+    image:
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e",
+  },
+  {
+    name: "Kerala",
+    image:
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944",
+  },
+  {
+    name: "Kashmir",
+    image:
+      "https://images.unsplash.com/photo-1598091383021-15ddea10925d",
+  },
 ];
 
 function FeaturedSection() {

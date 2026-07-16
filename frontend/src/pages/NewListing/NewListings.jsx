@@ -11,7 +11,7 @@ export default function NewListings() {
         <div>   
             <ErrorBlock errors={actionData?.errors} messageToShow={actionData?.message} />
             
-            <ListingForm method="post" submitText="Add Listing" />
+            <ListingForm method="post"  submitText="Add Listing" />
         </div>
     );
 }

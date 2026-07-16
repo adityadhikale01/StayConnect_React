@@ -114,3 +114,5 @@ export const listingSchema = Joi.object({
 
     owner: Joi.string()
 });
+
+

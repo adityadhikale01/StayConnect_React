@@ -3,6 +3,7 @@ import User from "../user/users.js";
 import mongoose from "mongoose";
 
 
+
  async function getAllListings(req, res) {
 
         const listings = await Listing.find();
@@ -91,11 +92,63 @@ async function getListings(req, res) {
     });
 }
 
-async function updateListing(){
+async function updateListing(req,res){
+    const {
+    title,
+    description,
+    image,
+    price,
+    location,
+    country,
+    category,
+    
+    features,
+    owner
+    } = req.body;
+    console.log(req.body);
+    console.log("User ID from request:", req.user.id);
+    console.log("Inside update listing function!");
 
+    const listing = await Listing.findByIdAndUpdate(req.params.id, {
+        title,
+        description,
+        image,
+        price,
+        location,
+        country,
+        category,
+        features,
+        owner
+    });
+
+    if (!listing) {
+        return res.status(400).json({
+            success: false,
+            message: "Listing not found",
+        });
+    }
+
+    res.status(201).json({
+        success: true,
+        listing,
+        message: "Listing updated successfully",
+        ListingId: listing._id,
+    });
 }
-async function deleteListing(){
-
+async function deleteListing(req,res){
+    const id=req.params.id;
+    console.log("inside delete listing");
+   const listing = await Listing.findByIdAndDelete(id);
+   if(!listing){
+    return res.status(404).json({
+        success: false,
+        message: "Listing not found",
+    });
+   }console.log("succcesful");
+    return res.status(200).json({
+        success: true,
+        message: "Listing deleted successfully",
+    });
 }
 
 export {getAllListings,createListing,getListings,updateListing,deleteListing};

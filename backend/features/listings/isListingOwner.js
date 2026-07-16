@@ -11,7 +11,7 @@ export async function isListingOwner(req, res, next) {
       message: "Listing not found",
     });
   }
-
+  console.log(listing.owner.toString());
   if (listing.owner.toString() !== req.user.id) {
     return res.status(403).json({
       success: false,

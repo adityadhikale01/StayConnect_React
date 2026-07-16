@@ -31,6 +31,11 @@ import Listing from "../listings/listingModel.js";
 async function deleteReview(req, res) {
   const { reviewId } = req.params;
   console.log("reach here");
+  await Listing.findByIdAndUpdate(req.params.id, {
+    $pull: {
+      reviews: reviewId,
+    },
+  })
   await Review.findByIdAndDelete(reviewId);
  
   res.status(200).json({

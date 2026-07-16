@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 const schema=mongoose.Schema;
-
+import Review from "../reviews/reviewModel.js";
 const listingSchema = new schema(
     {
         title: {
@@ -75,5 +75,12 @@ const listingSchema = new schema(
         timestamps: true,
     }
 );
+
+listingSchema.post("findOneAndDelete", async function (doc) {
+    if (doc) {
+        await Review.deleteMany({_id:{$in:doc.reviews}});
+    }
+});
+
 let Listing= mongoose.model("Listing", listingSchema);
 export default Listing;

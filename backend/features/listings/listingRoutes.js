@@ -16,13 +16,16 @@ router.get("/:id",WrapAsync( getListings));
 router.put(
   "/:id",
   authMiddleware,
+  validateListing,
   isListingOwner,
   WrapAsync(updateListing)
 );
 router.delete(
   "/:id",
   authMiddleware,
+  
   isListingOwner,
+
   WrapAsync(deleteListing)
 );
 export default router;

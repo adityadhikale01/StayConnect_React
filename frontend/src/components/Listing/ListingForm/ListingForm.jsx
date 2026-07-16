@@ -5,7 +5,11 @@ export default function ListingForm({
   listing = {},
   method = "post",
   submitText = "Save Listing",
+  
 }) {
+  
+  
+  console.log("listing", listing);
   return (
     <div className="listing-form-wrapper">
 
