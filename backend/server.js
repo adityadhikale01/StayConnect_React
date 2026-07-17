@@ -19,11 +19,13 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CLIENT_URL,
     credentials: true,
   })
     
-);  //If credential is not true then cookie will not be sent to the client and the client will not be able to send cookie to the server.
+);  
+
+//If credential is not true then cookie will not be sent to the client and the client will not be able to send cookie to the server.
 app.use(cookieParser());
 
 
