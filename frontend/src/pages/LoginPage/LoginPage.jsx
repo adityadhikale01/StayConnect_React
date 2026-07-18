@@ -33,17 +33,6 @@ useEffect(() => {
   });
 }, [actionData]);
 
-/*
- useEffect(() => {
-  if (actionData?.success) {
-    login(actionData.user, actionData.accessToken);
-
-    navigate(from, {
-      replace: true,
-    });
-  }
-}, [actionData, login, navigate, from]);
-*/
   return (
     <>
     <ErrorBlock messageToShow={actionData?.message} />
@@ -84,6 +73,7 @@ useEffect(() => {
           </div>
 
           <button
+            className="loginPage-button"
             type="submit"
             disabled={navigation.state === "submitting"}
           >

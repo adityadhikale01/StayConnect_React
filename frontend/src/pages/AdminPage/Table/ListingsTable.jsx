@@ -37,7 +37,7 @@ function ListingsTable({ listings }) {
                                         <img
                                             src={listing.image}
                                             alt={listing.title}
-                                            className="listing-image"
+                                            className="ListingTable-listing-image"
                                         />
 
                                         <div className="listing-info">

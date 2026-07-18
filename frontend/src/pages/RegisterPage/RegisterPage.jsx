@@ -47,6 +47,7 @@ export default function RegisterPage() {
           </div>
 
           <button
+            className="registerPage-button"
             type="submit"
             disabled={navigation.state === "submitting"}
           >

@@ -1,8 +1,8 @@
-* {
+/* * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
+} */
 
 .register-container {
   min-height: 100vh;
@@ -68,7 +68,7 @@
   border-color: #4f46e5;
 }
 
-button {
+.registerPage-button {
   margin-top: 10px;
   padding: 14px;
   border: none;
@@ -81,11 +81,11 @@ button {
   transition: 0.3s;
 }
 
-button:hover {
+.registerPage-button:hover {
   background: #4338ca;
 }
 
-button:disabled {
+.registerPage-button:disabled {
   opacity: 0.7;
   cursor: not-allowed;
 }
@@ -102,7 +102,7 @@ button:disabled {
   }
 
   .form-group input,
-  button {
+  .registerPage-button{
     padding: 12px;
   }
 }

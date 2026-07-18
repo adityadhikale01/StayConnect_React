@@ -67,7 +67,7 @@
   border-color: #2563eb;
 }
 
-button {
+.loginPage-button {
   margin-top: 10px;
   padding: 14px;
   border: none;
@@ -79,7 +79,7 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+.loginPage-button:hover {
   background: #1d4ed8;
 }
 
