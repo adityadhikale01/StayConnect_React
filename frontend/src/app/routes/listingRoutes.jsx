@@ -11,6 +11,8 @@ import { createListingAction } from "../../actions/createListingAction.jsx";
 import { updateListingAction } from "../../actions/updateListingAction.jsx";
 import ProtectedRoute from "../../auth/ProtectedRoute.jsx";
 import { deleteListingAction } from "../../actions/deleteListingAction.jsx";
+import { bookThePropertyAction } from "../../actions/bookThePropertyAction.jsx";
+
 import { Children } from "react";
 import { Layout } from "lucide-react";
 export const listingRoutes = [
@@ -54,6 +56,11 @@ export const listingRoutes = [
       {
           path:"delete",//listings/:id/delete
           action: deleteListingAction
+    },
+    {
+      path:"booking",
+      action:bookThePropertyAction
+
     }
     ]
   },

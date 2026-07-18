@@ -1,14 +1,14 @@
 import "./BookingCard.css";
-
-export default function BookingCard({ price }) {
+import {Form} from "react-router-dom";
+export default function BookingCard({ price, listingId }) {
   return (
     <aside className="booking-card">
-
+     
       <div className="booking-price">
         <h2>₹{price}</h2>
         <span>/ night</span>
       </div>
-
+ <Form method="post" action="booking">
       <div className="booking-form">
 
         <div className="BookingCard-form-group">
@@ -52,8 +52,8 @@ export default function BookingCard({ price }) {
           Reserve Now
         </button>
 
-      </div>
-
+        </div>
+      </Form>
     </aside>
   );
 }

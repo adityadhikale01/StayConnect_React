@@ -16,6 +16,7 @@ import { useAuth } from "../../auth/useAuth.jsx";
 import ErrorBlock from "../../components/errorBlock/ErrorBlock.jsx";
 import { fetchWithAuth } from "../../auth/fetchWithAuth.jsx";
 import AminitiesSection from "../../components/Listing/aminities/AminitiesSection.jsx";
+
 export default function ListingsDetail() {
     const listing = useRouteLoaderData("listing-details");
     //const listing = useLoaderData(); we dont use this because we want to use useRouteLoaderData accessing it from index route
@@ -115,7 +116,7 @@ export default function ListingsDetail() {
 
                   <div className="listings-details-content">
 
-                    <div className="listings-details-left">
+                <div className="listings-details-left">
 
                 <HostCard
                 hostName={owner.name || "John Doe"}
@@ -136,7 +137,7 @@ export default function ListingsDetail() {
                     </div>
                     <div className="listings-details-right">
 
-                    <BookingCard price={180} />
+                    <BookingCard price={listing.price} listingId={listing._id} />
 
                     </div>
                   </div>
