@@ -1,5 +1,6 @@
 const API_URL = import.meta.env.VITE_API_URL;
 import { filterLogic } from "../utils/filterLogic.jsx";
+
 export async function AllListingsLoader({ request }) {
 
     const url = new URL(request.url);
@@ -15,6 +16,7 @@ export async function AllListingsLoader({ request }) {
 
 try {
     console.log("fetchings listings");
+
     const response= await fetch(`${API_URL}/listings`, {
     method: "GET",
     headers: {
@@ -29,7 +31,8 @@ try {
     const listings = result.listings;
     const filteredListings = filterLogic(params, listings);
     console.log(filteredListings);
-    return {
+    return { 
+
         listings: filteredListings,
         filters: params
     };
