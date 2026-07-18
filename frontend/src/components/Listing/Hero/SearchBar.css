@@ -161,6 +161,8 @@
         flex-direction: column;
 
         border-radius: 18px;
+        display:none;
+/*  display none remove the search bar */
     }
 
     .search-item {

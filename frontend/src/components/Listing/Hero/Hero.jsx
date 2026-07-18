@@ -54,7 +54,7 @@ export default function Hero() {
           Explore handpicked villas, apartments, cabins and unique
           accommodations across India.
         </p>
-
+        
         <SearchBar />
       </div>
 

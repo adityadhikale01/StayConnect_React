@@ -40,7 +40,7 @@ function LandingPage() {
 
             {/* ================= WHY CHOOSE ================= */}
 
-            <section className="why-section">
+            <section className="LandingPageSection why-section">
 
                 <div className="container">
 
@@ -135,7 +135,7 @@ function LandingPage() {
             <ReviewSection />
             {/* ================= CTA ================= */}
 
-            <section className="cta-section">
+            <section className="LandingPageSection cta-section">
 
                 <div className="container">
 

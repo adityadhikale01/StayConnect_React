@@ -247,7 +247,7 @@
 
     .hero{
 
-        min-height:75vh;
+        min-height:45vh !important;
 
         padding:90px 20px 60px;
     }
