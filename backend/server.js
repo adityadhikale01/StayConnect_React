@@ -51,6 +51,14 @@ app.use("/listings/:id", reviewRoutes);
 app.use("/users",userRouter);
 app.use("/admin",adminRouter);
 
+app.use(
+  (err, req, res, next) => {
+    res.status(err.statusCode || 500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+);
 
 mongoose.connect(
   process.env.MONGO_URI

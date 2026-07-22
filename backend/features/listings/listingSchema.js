@@ -24,15 +24,6 @@ export const listingSchema = Joi.object({
             "any.required": "Description is required."
         }),
 
-    image: Joi.string()
-        .uri()
-        .required()
-        .messages({
-            "string.empty": "Image URL is required.",
-            "string.uri": "Please provide a valid image URL.",
-            "any.required": "Image URL is required."
-        }),
-
     price: Joi.number()
         .min(0)
         .required()

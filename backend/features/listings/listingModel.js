@@ -14,10 +14,17 @@ const listingSchema = new schema(
             required: true,
         },
 
-        image: {
+        image:[ {
+            url:{
             type: String,
             required: true,
         },
+        filename:{
+            type: String,
+            required: true,
+        }
+        }
+        ],
 
         price: {
             type: Number,

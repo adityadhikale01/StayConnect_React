@@ -5,7 +5,7 @@ const authMiddleware = (
   res,
   next
 ) => {
-  console.log("Inside authmiddleware");
+  console.log("Inside authmiddleware",req.body);
   const authHeader =
     req.headers.authorization;
 

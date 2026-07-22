@@ -22,42 +22,46 @@ import mongoose from "mongoose";
 
 }
 
+
 async function createListing(req, res) {
-    
     const {
-    title,
-    description,
-    image,
-    price,
-    location,
-    country,
-    category,
-    maxGuests,
-    features,
-    owner
-    } = req.body;
-    console.log("User ID from request:", req.user.id);
-    console.log("Inside create listing function!");
-    const listing = await Listing.create({
         title,
         description,
-        image,
         price,
         location,
         country,
         category,
         maxGuests,
         features,
-        owner
-    });
+        owner,
+    } = req.body;
 
-    console.log(req.body);
+    console.log("Inside create listing function!");
+
+    const listing = await Listing.create({
+        title,
+        description,
+        image: [
+            {
+                url: req.file.path,
+                filename: req.file.filename,
+            },
+        ],
+        price,
+        location,
+        country,
+        category,
+        maxGuests,
+        features,
+        owner,
+    });
+    console.log( "Created listing:", listing);
     res.status(201).json({
         success: true,
-        listing,
         message: "Listing created successfully",
-        ListingId: listing._id,
+        listing,
     });
+    console.log("Listing created successfully");
 }
 
 async function getListings(req, res) {
@@ -96,15 +100,16 @@ async function updateListing(req,res){
     const {
     title,
     description,
-    image,
     price,
     location,
     country,
     category,
+    maxGuests,
     
     features,
     owner
     } = req.body;
+    const image = req.file.path;
     console.log(req.body);
     console.log("User ID from request:", req.user.id);
     console.log("Inside update listing function!");
@@ -117,9 +122,10 @@ async function updateListing(req,res){
         location,
         country,
         category,
+        maxGuests,
         features,
         owner
-    });
+    }, { new: true });
 
     if (!listing) {
         return res.status(400).json({
