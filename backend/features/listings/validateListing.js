@@ -10,7 +10,9 @@ export function validateListing(req, res, next) {
     });
     console.log("req.body", req.body);
     console.log("req.file ", req.file);
-    if(!req.file) {
+    console.log(req.method);
+    console.log("req.file", req.file);
+    if(!req.file && req.method === "POST"){ 
         return res.status(400).json({
             success: false,
             message: "Image is required.",

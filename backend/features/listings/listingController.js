@@ -96,8 +96,61 @@ async function getListings(req, res) {
     });
 }
 
-async function updateListing(req,res){
-    const {
+// async function updateListing(req,res){
+//     const {
+//     title,
+//     description,
+//     price,
+//     location,
+//     country,
+//     category,
+//     maxGuests,
+    
+//     features,
+//     owner
+//     } = req.body;
+//     if (req.file) {
+//             updateData.image = [
+//                 {
+//                 url: req.file.path,
+//                 filename: req.file.filename,
+//                 },
+//             ];
+// }
+//     console.log(req.body);
+//     console.log("User ID from request:", req.user.id);
+//     console.log("Inside update listing function!");
+
+//     const listing = await Listing.findByIdAndUpdate(req.params.id, {
+//         title,
+//         description,
+//         image,
+//         price,
+//         location,
+//         country,
+//         category,
+//         maxGuests,
+//         features,
+//         owner
+//     }, { new: true });
+
+//     if (!listing) {
+//         return res.status(400).json({
+//             success: false,
+//             message: "Listing not found",
+//         });
+//     }
+//     console.log("Updated listing:", listing);
+
+//     res.status(201).json({
+//         success: true,
+//         listing,
+//         message: "Listing updated successfully",
+//         ListingId: listing._id,
+//     });
+// }
+async function updateListing(req, res) {
+  const {
     title,
     description,
     price,
@@ -105,41 +158,47 @@ async function updateListing(req,res){
     country,
     category,
     maxGuests,
-    
     features,
-    owner
-    } = req.body;
-    const image = req.file.path;
-    console.log(req.body);
-    console.log("User ID from request:", req.user.id);
-    console.log("Inside update listing function!");
+  } = req.body;
 
-    const listing = await Listing.findByIdAndUpdate(req.params.id, {
-        title,
-        description,
-        image,
-        price,
-        location,
-        country,
-        category,
-        maxGuests,
-        features,
-        owner
-    }, { new: true });
+  const updateData = {
+    title,
+    description,
+    price,
+    location,
+    country,
+    category,
+    maxGuests,
+    features,
+  };
 
-    if (!listing) {
-        return res.status(400).json({
-            success: false,
-            message: "Listing not found",
-        });
-    }
+  if (req.file) {
+    updateData.image = [
+      {
+        url: req.file.path,
+        filename: req.file.filename,
+      },
+    ];
+  }
 
-    res.status(201).json({
-        success: true,
-        listing,
-        message: "Listing updated successfully",
-        ListingId: listing._id,
+  const listing = await Listing.findByIdAndUpdate(req.params.id, updateData, {
+    new: true,
+    runValidators: true,
+  });
+
+  if (!listing) {
+    return res.status(404).json({
+      success: false,
+      message: "Listing not found",
     });
+  }
+
+  return res.status(200).json({
+    success: true,
+    listing,
+    message: "Listing updated successfully",
+    ListingId: listing._id,
+  });
 }
 async function deleteListing(req,res){
     const id=req.params.id;
