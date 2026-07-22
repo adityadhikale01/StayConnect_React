@@ -1,6 +1,7 @@
 import "./BookingCard.css";
 import {Form} from "react-router-dom";
 export default function BookingCard({ price, listingId }) {
+  
   return (
     <aside className="booking-card">
      

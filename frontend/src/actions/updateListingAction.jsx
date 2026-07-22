@@ -5,23 +5,13 @@ const API_URL = import.meta.env.VITE_API_URL;
 export async function updateListingAction({ request, params }) {
   const listingId = params.id;
   const formData = await request.formData();
-  const listing = {
-    title: formData.get("title"),
-    description: formData.get("description"),
-    image: formData.get("image"),
-    price: Number(formData.get("price")),
-    location: formData.get("location"),
-    country: formData.get("country"),
-    category: formData.get("category"),
-    features: formData.getAll("features"),
-   
-  };
 
-  console.log("Listing Data:", listing , "listingId", listingId);
+  console.log("Listing Data:", Object.fromEntries(formData), "listingId", listingId);
 try{
   const response = await fetchWithAuth(`${API_URL}/listings/${listingId}`, {
                     method: "PUT",
-                    body: JSON.stringify(listing),
+                    //body: JSON.stringify(listing) we dont do this beacuse file cant be a jsom object 
+                    body: formData
                     });
 
   console.log(response);

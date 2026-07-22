@@ -10,7 +10,7 @@ function ListingCard({ listing }) {
       <div className="listing-image-container">
 
         <img
-          src={listing.image}
+          src={listing.image[0].url}
           alt={listing.title}
           className="listing-image"
         />

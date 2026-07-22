@@ -2,29 +2,31 @@ import { redirect } from "react-router-dom";
 import {fetchWithAuth} from "../auth/fetchWithAuth.jsx";
 const API_URL = import.meta.env.VITE_API_URL;
 
-export async function createListingAction({ request }) {
-
+export async function createListingAction({ request  }) {
+  
   const formData = await request.formData();
-  const listing = {
+  const listing={
     title: formData.get("title"),
     description: formData.get("description"),
-    image: formData.get("image"),
-    price: Number(formData.get("price")),
+    price: formData.get("price"),
+    //image: formData.get("image"),
     location: formData.get("location"),
-    country: formData.get("country"),
     category: formData.get("category"),
-    features: formData.getAll("features"),
-   
-  };
-
-  console.log("Listing Data:", listing);
+    country: formData.get("country"),
+    feature: formData.get("feature"),
+  }
+  console.log("Listing Data:",listing); 
+  console.log("image",formData);
+  const obj = Object.fromEntries(formData);
 try{
   const response = await fetchWithAuth(`${API_URL}/listings`, {
                     method: "POST",
-                    body: JSON.stringify(listing),
+                  //  body: JSON.stringify(listing), we dont do this beacuse file cant be a jsom object 
+                    body: formData
                     });
 
   console.log(response);
+
 
   if(response.status === 400){
     const errorData = await response.json();
@@ -39,8 +41,10 @@ try{
   }
 
   const data = await response.json();
-
-  return redirect(`/listings/${data.ListingId}`);
+  const listingId = data.listing._id;
+  cosnole.log(listingId);
+  console.log(data);
+  return redirect(`/listings/${listingId}`);
 }
 catch(error){
   if (error instanceof Response) {

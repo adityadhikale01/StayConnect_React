@@ -88,7 +88,7 @@ export default function ListingsDetail() {
                 location={location}
                 country={country}
                 />
-                <ListingImageBar image={image} title={title}/>
+                <ListingImageBar image={image[0].url} title={title}/>
               </div>
               {isListingOwner && 
               (

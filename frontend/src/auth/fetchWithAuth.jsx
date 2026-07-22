@@ -8,12 +8,13 @@ import { refreshToken } from "./authApi";
 
 export async function fetchWithAuth(url, options = {}) {
     let accessToken = getAccessToken();
-    
+    const isFormData = options.body instanceof FormData;
+    console.log("isFormData", isFormData);
     const makeRequest = (token) =>
         fetch(url, {
             ...options,
             headers: {
-                "Content-Type": "application/json",
+                ...(isFormData ? {} : { "Content-Type": "application/json" }),
                 ...options.headers,
                 Authorization: `Bearer ${token}`,
             },

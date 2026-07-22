@@ -1,5 +1,6 @@
-import { Form } from "react-router-dom";
+import { Form,useNavigation } from "react-router-dom";
 import "./ListingForm.css";
+import {useState} from "react";
 
 export default function ListingForm({
   listing = {},
@@ -7,9 +8,29 @@ export default function ListingForm({
   submitText = "Save Listing",
   
 }) {
-  
-  
-  console.log("listing", listing);
+    const navigation = useNavigation();
+    const [selectedFile, setSelectedFile] = useState(null);
+    const [preview, setPreview] = useState(listing.image || "");
+    function handleFileChange(event) {
+     
+       const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Image should be less than 5MB.");
+        return;
+    }
+
+    setSelectedFile(file);
+    setPreview(URL.createObjectURL(file));//create a preview of the image
+    }
+
   return (
     <div className="listing-form-wrapper">
 
@@ -22,56 +43,56 @@ export default function ListingForm({
           </p>
         </div>
 
-        <Form method={method} className="listing-form">
+        <Form method={method} encType="multipart/form-data" className="listing-form">
 
           <div className="form-group">
-            <label>Property Title</label>
+              <label>Property Title</label>
 
-            <input
-              type="text"
-              name="title"
-              placeholder="Luxury Beach Villa"
-              defaultValue={listing.title || ""}
-              required
-            />
+              <input
+                type="text"
+                name="title"
+                placeholder="Luxury Beach Villa"
+                defaultValue={listing.title || ""}
+                required
+              />
           </div>
 
           <div className="form-group">
-            <label>Description</label>
+              <label>Description</label>
 
-            <textarea
-              rows="5"
-              name="description"
-              placeholder="Describe your property..."
-              defaultValue={listing.description || ""}
-              required
-            />
+              <textarea
+                rows="5"
+                name="description"
+                placeholder="Describe your property..."
+                defaultValue={listing.description || ""}
+                required
+              />
           </div>
-            <div className="grid-2">
+          <div className="grid-2">
 
-  <div className="form-group">
-    <label>Category</label>
+          <div className="form-group">
+            <label>Category</label>
 
-    <select
-      name="category"
-      defaultValue={listing.category || ""}
-      required
-    >
-      <option value="">Select Category</option>
-      <option value="Apartment">🏢 Apartment</option>
-      <option value="House">🏠 House</option>
-      <option value="Villa">🏡 Villa</option>
-      <option value="Cabin">🪵 Cabin</option>
-      <option value="Hotel">🏨 Hotel</option>
-      <option value="Resort">🌴 Resort</option>
-      <option value="Beach">🏖 Beach Stay</option>
-      <option value="Farmhouse">🌾 Farmhouse</option>
-      <option value="Camping">⛺ Camping</option>
-      <option value="Luxury">✨ Luxury</option>
-    </select>
-  </div>
+            <select
+              name="category"
+              defaultValue={listing.category || ""}
+              required
+            >
+              <option value="">Select Category</option>
+              <option value="Apartment">🏢 Apartment</option>
+              <option value="House">🏠 House</option>
+              <option value="Villa">🏡 Villa</option>
+              <option value="Cabin">🪵 Cabin</option>
+              <option value="Hotel">🏨 Hotel</option>
+              <option value="Resort">🌴 Resort</option>
+              <option value="Beach">🏖 Beach Stay</option>
+              <option value="Farmhouse">🌾 Farmhouse</option>
+              <option value="Camping">⛺ Camping</option>
+              <option value="Luxury">✨ Luxury</option>
+            </select>
+          </div>
 
-</div>
+        </div>
           <div className="grid-2">
 
             <div className="form-group">
@@ -115,16 +136,16 @@ export default function ListingForm({
               <label>Image URL</label>
 
               <input
-                type="url"
+                type="file"
                 name="image"
-                defaultValue={listing.image || ""}
-                placeholder="https://..."
-                required
+                onChange={handleFileChange}
+                accept=".jpg,.jpeg,.png,.webp"
+                required={!listing.image}
               />
             </div>
 
           </div>
-            <div className="form-group">
+          <div className="form-group">
 
   <label>Features</label>
 
@@ -163,17 +184,18 @@ export default function ListingForm({
   </div>
 
 </div>
-          {listing.image && (
+          {preview && (
             <div className="preview-box">
               <img
-                src={listing.image}
-                alt={listing.title}
+                src={preview}
+                alt={preview}
               />
             </div>
           )}
 
-          <button className="submit-btn" type="submit">
-            {submitText}
+          <button className="submit-btn" type="submit" disabled={navigation.state === "submitting"}>
+            {navigation.state === "submitting" ? " Saving Listing ..." : submitText}
+            
           </button>
 
         </Form>
