@@ -2,17 +2,24 @@ import Listing from "./listingModel.js";
 import User from "../user/users.js";
 import mongoose from "mongoose";
 import {cloudinary} from "../../config/cloudinary.config.js";
-
+import listingReviewsStats from "../../utils/listingReviewsStats.js";
 
  async function getAllListings(req, res) {
-
-        const listings = await Listing.find();
+      //Using .lean() returns plain JavaScript objects, so you can freely add new properties like averageRateing
+        const listings = await Listing.find().populate("reviews").lean();
         if(!listings) {
             return res.status(404).json({
                 success: false,
                 message: "No listings found",
             });
         }
+        console.log("listings", listings);
+        listings.forEach((listing) => {
+            const averageRateing = listingReviewsStats(listing);
+            console.log("avgRateing", averageRateing);
+            listing.averageRateing = averageRateing;
+        });
+        console.log("listings", listings);
         res.status(200).json({
             success: true,
             count: listings.length,
