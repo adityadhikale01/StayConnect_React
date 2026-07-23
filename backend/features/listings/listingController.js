@@ -1,7 +1,7 @@
 import Listing from "./listingModel.js";
 import User from "../user/users.js";
 import mongoose from "mongoose";
-
+import {cloudinary} from "../../config/cloudinary.config.js";
 
 
  async function getAllListings(req, res) {
@@ -200,20 +200,30 @@ async function updateListing(req, res) {
     ListingId: listing._id,
   });
 }
-async function deleteListing(req,res){
-    const id=req.params.id;
-    console.log("inside delete listing");
-   const listing = await Listing.findByIdAndDelete(id);
-   if(!listing){
+async function deleteListing(req, res) {
+  const { id } = req.params;
+
+  const listing = await Listing.findById(id);
+
+  if (!listing) {
     return res.status(404).json({
-        success: false,
-        message: "Listing not found",
+      success: false,
+      message: "Listing not found",
     });
-   }console.log("succcesful");
-    return res.status(200).json({
-        success: true,
-        message: "Listing deleted successfully",
-    });
+  }
+
+  const publicId = listing.image?.[0]?.filename;
+
+  if (publicId) {
+    await cloudinary.uploader.destroy(publicId);
+  }
+
+  await Listing.findByIdAndDelete(id);
+
+  return res.status(200).json({
+    success: true,
+    message: "Listing deleted successfully",
+  });
 }
 
 export {getAllListings,createListing,getListings,updateListing,deleteListing};
