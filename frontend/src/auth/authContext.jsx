@@ -9,7 +9,7 @@ import {
 export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-    console.log("AuthProvider rendered");
+ 
     const [currentUser, setCurrentUser] = useState(null);
 
     const [accessToken, setAccessToken] = useState(null);
@@ -35,8 +35,7 @@ export function AuthProvider({ children }) {
     }, []);
 
     function login(user, token) {
-        console.log("Logging in user:", user);
-        console.log("Access token:", token);
+     
         saveUser(user);
         saveAccessToken(token);
 

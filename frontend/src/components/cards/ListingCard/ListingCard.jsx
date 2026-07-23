@@ -21,7 +21,7 @@ function ListingCard({ listing }) {
 
         <div className="rating-badge">
           <Star size={14} fill="currentColor" />
-          <span>4.8</span>
+          <span>{listing.averageRateing}</span>
         </div>
 
       </div>

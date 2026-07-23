@@ -42,7 +42,7 @@ try{
 
   const data = await response.json();
   const listingId = data.listing._id;
-  cosnole.log(listingId);
+  console.log(listingId);
   console.log(data);
   return redirect(`/listings/${listingId}`);
 }

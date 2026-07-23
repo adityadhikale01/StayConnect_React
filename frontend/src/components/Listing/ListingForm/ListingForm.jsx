@@ -10,7 +10,7 @@ export default function ListingForm({
 }) {
     const navigation = useNavigation();
     const [selectedFile, setSelectedFile] = useState(null);
-    const [preview, setPreview] = useState(listing.image || "");
+    const [preview, setPreview] = useState(listing.image[0].url || "");
     function handleFileChange(event) {
      
        const file = event.target.files[0];
@@ -186,6 +186,7 @@ export default function ListingForm({
 </div>
           {preview && (
             <div className="preview-box">
+              <h2>Preview Image</h2>
               <img
                 src={preview}
                 alt={preview}
