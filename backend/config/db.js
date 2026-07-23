@@ -1,3 +1,4 @@
+//this part of code is needed to configure the database
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 

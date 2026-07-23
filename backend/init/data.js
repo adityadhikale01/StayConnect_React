@@ -1,5 +1,5 @@
+// Sample listing data with images of unsplash
 const listings = [
-  
 {
 title: "Luxury Beach Villa",
 description: "Beautiful villa near the beach with a private pool and ocean view.",

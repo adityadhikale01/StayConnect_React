@@ -17,24 +17,23 @@ import morgan from "morgan";
 
 const app = express();
 
+//Cors is used to allow cross origin resource sharing means we can send request from one origin to another
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
     credentials: true,
   })
-    
 );  
 
 //If credential is not true then cookie will not be sent to the client and the client will not be able to send cookie to the server.
 app.use(cookieParser());
 
-
+//Middlewares used to parse the request
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-
+//Morgan is used to log the requests
 app.use(morgan("dev"));
-
 
 app.get("/home", WrapAsync(async (req, res) => {
   const featuredDestinations = await Listing.find().limit(6);

@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 const schema=mongoose.Schema;
-import Review from "../reviews/reviewModel.js";
+import Review from "../reviews/reviewModel.js";// import review model as needed in middleware findOneAndDelete
+
 const listingSchema = new schema(
     {
         title: {
@@ -8,7 +9,6 @@ const listingSchema = new schema(
             required: true,
             trim: true,
         },
-
         description: {
             type: String,
             required: true,
@@ -30,48 +30,36 @@ const listingSchema = new schema(
             type: Number,
             required: true,
         },
-
         location: {
             type: String,
             required: true,
         },
-
         country: {
             type: String,
             required: true,
         },
-
         category: {
             type: String,
             required: true,
         },
-
         maxGuests: {
             type: Number,
             default: 2,
         },
-
-        // rating: {
-        //     type: Number,
-        //     default: 0,
-        // },
-
-        // reviewCount: {
-        //     type: Number,
-        //     default: 0,
-        // },
 
         features: [
             {
                 type: String,
             },
         ],
+        // reviews is an array of review ids
         reviews: [
         {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Review",
         },
         ],
+        // owner is a user id
         owner: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
@@ -82,7 +70,7 @@ const listingSchema = new schema(
         timestamps: true,
     }
 );
-
+// delete reviews when listing is deleted when mongoose calls middleware findOneAndDelete
 listingSchema.post("findOneAndDelete", async function (doc) {
     if (doc) {
         await Review.deleteMany({_id:{$in:doc.reviews}});

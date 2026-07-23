@@ -1,8 +1,6 @@
 import jwt from "jsonwebtoken";
 
-/**
- * Generate Access Token
- */
+// * Generate Access Token
 export function generateAccessToken(user) {
   return jwt.sign(
     {
@@ -16,9 +14,7 @@ export function generateAccessToken(user) {
   );
 }
 
-/**
- * Generate Refresh Token
- */
+// * Generate Refresh Token
 export function generateRefreshToken(user) {
   return jwt.sign(
     {
@@ -31,16 +27,12 @@ export function generateRefreshToken(user) {
   );
 }
 
-/**
- * Verify Access Token
- */
+// * Verify Access Token
 export function verifyAccessToken(token) {
   return jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
 }
 
-/**
- * Verify Refresh Token
- */
+ //* Verify Refresh Token
 export function verifyRefreshToken(token) {
   return jwt.verify(token, process.env.REFRESH_TOKEN_SECRET);
 }
