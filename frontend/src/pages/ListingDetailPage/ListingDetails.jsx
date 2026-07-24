@@ -16,6 +16,7 @@ import { useAuth } from "../../auth/useAuth.jsx";
 import ErrorBlock from "../../components/errorBlock/ErrorBlock.jsx";
 import { fetchWithAuth } from "../../auth/fetchWithAuth.jsx";
 import AminitiesSection from "../../components/Listing/aminities/AminitiesSection.jsx";
+import ListingMap from "../../components/map/Map.jsx";
 
 export default function ListingsDetail() {
     const listing = useRouteLoaderData("listing-details");
@@ -92,7 +93,7 @@ export default function ListingsDetail() {
               </div>
               {isListingOwner && 
               (
-                <div className="listing-actions">
+                <div className="listing-detail-actions s">
                 
                     
                     <Link
@@ -159,6 +160,8 @@ export default function ListingsDetail() {
                       )}
                     </div>
                   </div>
+                  <h3>Where you'll be</h3>
+                  <ListingMap listing={listing} />
 
             </div>
             </>

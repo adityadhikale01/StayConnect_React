@@ -9,8 +9,8 @@ export default function ListingForm({
   
 }) {
     const navigation = useNavigation();
-    const [selectedFile, setSelectedFile] = useState(null);
-    const [preview, setPreview] = useState(listing.image[0].url || "");
+    const existingImageUrl = listing.image?.[0]?.url || "";
+    const [preview, setPreview] = useState(existingImageUrl);
     function handleFileChange(event) {
      
        const file = event.target.files[0];
@@ -27,7 +27,6 @@ export default function ListingForm({
         return;
     }
 
-    setSelectedFile(file);
     setPreview(URL.createObjectURL(file));//create a preview of the image
     }
 
@@ -140,7 +139,7 @@ export default function ListingForm({
                 name="image"
                 onChange={handleFileChange}
                 accept=".jpg,.jpeg,.png,.webp"
-                required={!listing.image}
+                required={!existingImageUrl}
               />
             </div>
 

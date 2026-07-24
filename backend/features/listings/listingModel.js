@@ -30,9 +30,18 @@ const listingSchema = new schema(
             type: Number,
             required: true,
         },
-        location: {
-            type: String,
-            required: true,
+        location: String,
+
+        geometry: {
+            type: {
+                type: String,
+                enum: ["Point"],
+                default: "Point",
+            },
+            coordinates: {
+                type: [Number],
+                required: true,
+            },
         },
         country: {
             type: String,
@@ -65,6 +74,7 @@ const listingSchema = new schema(
             ref: "User",
             required: true,
         },
+        
     },
     {
         timestamps: true,

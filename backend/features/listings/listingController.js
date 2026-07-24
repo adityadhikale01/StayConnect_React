@@ -1,8 +1,8 @@
 import Listing from "./listingModel.js";
-import User from "../user/users.js";
 import mongoose from "mongoose";
 import {cloudinary} from "../../config/cloudinary.config.js";
 import listingReviewsStats from "../../utils/listingReviewsStats.js";
+import { geocode } from "../../utils/geoCodeing.js";
 
  async function getAllListings(req, res) {
       //Using .lean() returns plain JavaScript objects, so you can freely add new properties like averageRateing
@@ -44,24 +44,38 @@ async function createListing(req, res) {
     } = req.body;
 
     console.log("Inside create listing function!");
-
+    const coordinates = await geocode(req.body.location);
+    if(!coordinates) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid location",
+        });
+    }
+    console.log("coordinates", coordinates);
     const listing = await Listing.create({
-        title,
-        description,
-        image: [
-            {
+            title,
+            description,
+            image: [
+              {
                 url: req.file.path,
                 filename: req.file.filename,
+              },
+            ],
+            price,
+            location,
+            country,
+            category,
+            maxGuests,
+            features,
+            owner,
+            geometry: {
+              type: "Point",
+              coordinates: [
+                coordinates.longitude,
+                coordinates.latitude,
+              ],
             },
-        ],
-        price,
-        location,
-        country,
-        category,
-        maxGuests,
-        features,
-        owner,
-    });
+          });
     console.log( "Created listing:", listing);
     res.status(201).json({
         success: true,
