@@ -11,7 +11,9 @@ export default function ListingMap({ listing }) {
   }
 
   const [lng, lat] = listing.geometry.coordinates;
-
+  if(!lat || !lng) {
+    return <p>Location not available.</p>;
+  }
   return (
     <MapContainer
       center={[lat, lng]}
