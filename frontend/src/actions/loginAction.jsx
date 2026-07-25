@@ -21,11 +21,6 @@ export async function loginAction({ request }) {
     });
     
     const data = await response.json();
-    console.log("Login response:", data);
-    console.log("Login response :", response);
-
-    //localStorage.setItem("user", JSON.stringify(data.user));
-    //localStorage.setItem("token", data.token);
 
   // return data; // Return the data to the component for further processing
    return data;

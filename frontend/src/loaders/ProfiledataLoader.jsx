@@ -26,12 +26,9 @@ export async function ProfiledataLoader() {
             hostStats: data.hostStats,
         };
     } catch (error) {
-        console.error("Profile Loader Error:", error);
-
         if (error instanceof Response) {
             throw error;
         }
-
         throw new Error(
             "Unable to connect to the server. Please try again later."
         );

@@ -9,7 +9,7 @@ import { refreshToken } from "./authApi";
 export async function fetchWithAuth(url, options = {}) {
     let accessToken = getAccessToken();
     const isFormData = options.body instanceof FormData;
-    console.log("isFormData", isFormData);
+  
     const makeRequest = (token) =>
         fetch(url, {
             ...options,
@@ -29,10 +29,7 @@ export async function fetchWithAuth(url, options = {}) {
     if (response.status !== 401) {
         return response;
     }
-
-    console.log("Access token expired. Refreshing...");
-
-    // Try refreshing the token
+ // Try refreshing the token
     const refresh = await refreshToken();
 
     if (!refresh) {

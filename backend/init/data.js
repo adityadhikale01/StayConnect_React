@@ -1,4 +1,4 @@
-// Sample listing data with images of unsplash
+// Sample listing data with images of unsplash 
 const listings = [
 {
 title: "Luxury Beach Villa",

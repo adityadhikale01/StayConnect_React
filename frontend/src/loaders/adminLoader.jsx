@@ -10,7 +10,7 @@ export async function adminLoader() {
                                 }
                             );
                             
-        console.log("response", response);
+        
         const data = await response.json();
 
         if (!response.ok) {

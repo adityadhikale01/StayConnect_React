@@ -30,7 +30,7 @@ try {
     const result = await response.json();
     const listings = result.listings;
     const filteredListings = filterLogic(params, listings);
-    console.log(filteredListings);
+
     return { 
 
         listings: filteredListings,
@@ -38,7 +38,6 @@ try {
     };
 
 } catch (error) {
-    console.log("error block", error);
     if (error instanceof Response) {
     throw error;
     }

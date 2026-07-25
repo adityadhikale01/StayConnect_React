@@ -6,15 +6,12 @@ export async function updateListingAction({ request, params }) {
   const listingId = params.id;
   const formData = await request.formData();
 
-  console.log("Listing Data:", Object.fromEntries(formData), "listingId", listingId);
 try{
   const response = await fetchWithAuth(`${API_URL}/listings/${listingId}`, {
                     method: "PUT",
                     //body: JSON.stringify(listing) we dont do this beacuse file cant be a jsom object 
                     body: formData
                     });
-
-  console.log(response);
 
   if(response.status === 400){
     const errorData = await response.json();

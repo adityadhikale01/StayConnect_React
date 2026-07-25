@@ -6,7 +6,7 @@ export async function deleteReviewAction({ params }) {
   if (!params.id || !params.reviewId) {
     throw new Error("Missing route parameters.");
   }
-  console.log("inside delete review action");
+  
   const response = await fetchWithAuth(
     `${API_URL}/listings/${params.id}/reviews/${params.reviewId}`,
     {

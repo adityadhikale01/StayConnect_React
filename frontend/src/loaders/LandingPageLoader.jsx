@@ -1,10 +1,9 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-
 export async function LandingPageLoader({ params, request }) {
   
 try{
-  console.log("fetchings listings");
+ 
   const response = await fetch(`${API_URL}/home`, {
     method: "GET"
   });

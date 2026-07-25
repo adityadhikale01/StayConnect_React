@@ -15,8 +15,6 @@ export async function createListingAction({ request  }) {
     country: formData.get("country"),
     feature: formData.get("feature"),
   }
-  console.log("Listing Data:",listing); 
-  console.log("image",formData);
   const obj = Object.fromEntries(formData);
 try{
   const response = await fetchWithAuth(`${API_URL}/listings`, {
@@ -25,12 +23,9 @@ try{
                     body: formData
                     });
 
-  console.log(response);
-
 
   if(response.status === 400){
     const errorData = await response.json();
-    console.log("Validation Errors:", errorData.errors);
     return errorData;
   }
   
@@ -42,8 +37,6 @@ try{
 
   const data = await response.json();
   const listingId = data.listing._id;
-  console.log(listingId);
-  console.log(data);
   return redirect(`/listings/${listingId}`);
 }
 catch(error){
