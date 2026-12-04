@@ -8,11 +8,12 @@
 .main-content {
   flex: 1;
   width: 100%;
-  padding-top: 72px; /* Height of sticky navbar */
 }
 
-@media (max-width: 768px) {
-  .main-content {
-    padding-top: 72px;
-  }
+.main-content--padded {
+  padding-top: 84px;
+}
+
+.main-content--flush {
+  padding-top: 0;
 }

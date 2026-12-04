@@ -1,85 +1,43 @@
-import { createContext, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
-    getUser,
-    saveUser,
-    saveAccessToken,
-    getAccessToken,
-    clearAuth
+  getUser,
+  saveUser,
+  saveAccessToken,
+  getAccessToken,
+  clearAuth,
 } from "./authStorage";
-export const AuthContext = createContext(null);
+import { AuthContext } from "./authContextDef.js";
 
 export function AuthProvider({ children }) {
- 
-    const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser, setCurrentUser] = useState(() => getUser());
+  const [accessToken, setAccessToken] = useState(() => getAccessToken());
+  const loading = false;
 
-    const [accessToken, setAccessToken] = useState(null);
+  const login = useCallback((user, token) => {
+    saveUser(user);
+    saveAccessToken(token);
+    setCurrentUser(user);
+    setAccessToken(token);
+  }, []);
 
-    const [loading, setLoading] = useState(true);
+  const logout = useCallback(() => {
+    clearAuth();
+    setCurrentUser(null);
+    setAccessToken(null);
+  }, []);
 
-    useEffect(() => {
-        console.log("AuthProvider mounted");
-        const storedUser = getUser();
-
-        const storedToken = getAccessToken();
-
-        if (storedUser && storedToken) {
-
-            setCurrentUser(storedUser);
-
-            setAccessToken(storedToken);
-
-        }
-
-        setLoading(false);
-
-    }, []);
-
-    function login(user, token) {
-     
-        saveUser(user);
-        saveAccessToken(token);
-
-        setCurrentUser(user);
-        setAccessToken(token);
-
-    }
-
-    function logout() {
-
-        clearAuth();
-
-        setCurrentUser(null);
-        
-        setAccessToken(null);
-        
-    }
-
-    return (
-
-        <AuthContext.Provider
-
-            value={{
-
-                currentUser,
-
-                accessToken,
-
-                loading,
-
-                isAuthenticated: !!currentUser,
-
-                login,
-
-                logout,
-
-            }}
-
-        >
-
-            {children}
-
-        </AuthContext.Provider>
-
-    );
-
+  return (
+    <AuthContext.Provider
+      value={{
+        currentUser,
+        accessToken,
+        loading,
+        isAuthenticated: !!currentUser,
+        login,
+        logout,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
 }

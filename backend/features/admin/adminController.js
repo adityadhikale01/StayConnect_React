@@ -1,37 +1,49 @@
 import User from "../user/users.js";
 import Listing from "../listings/listingModel.js";
 import Review from "../reviews/reviewModel.js";
+import Booking from "../bookings/bookingModel.js";
 
 export async function getAdminDashboard(req, res) {
-      
-        const [users, listings, reviews] = await Promise.all([
-            User.find()
-                .select("-password")
-                .sort({ createdAt: -1 }),
+  const [users, listings, reviews, bookings] = await Promise.all([
+    User.find()
+      .select("name email avatar role createdAt")
+      .sort({ createdAt: -1 })
+      .lean(),
 
-            Listing.find()
-                .populate("owner", "name email role")
-                .sort({ createdAt: -1 }),
+    Listing.find()
+      .select("title price location country category maxGuests image owner createdAt")
+      .populate("owner", "name email role")
+      .sort({ createdAt: -1 })
+      .lean(),
 
-            Review.find()
-                .populate("user", "name email avtar")
-                .populate("listing", "title")
-                .sort({ createdAt: -1 }),
-        ]);
+    Review.find()
+      .select("rating comment user listing createdAt")
+      .populate("user", "name email avatar")
+      .populate("listing", "title")
+      .sort({ createdAt: -1 })
+      .lean(),
 
-        res.status(200).json({
-            success: true,
+    Booking.find()
+      .select("listing user checkIn checkOut nights rooms guests totalPrice status createdAt")
+      .populate("user", "name email avatar")
+      .populate("listing", "title location price")
+      .sort({ createdAt: -1 })
+      .lean(),
+  ]);
 
-            stats: {
-                totalUsers: users.length,
-                totalListings: listings.length,
-                totalReviews: reviews.length,
-            },
+  res.status(200).json({
+    success: true,
 
-            users,
-            listings,
-            reviews,
-        });
+    stats: {
+      totalUsers: users.length,
+      totalListings: listings.length,
+      totalReviews: reviews.length,
+      totalBookings: bookings.length,
+    },
 
-  
+    users,
+    listings,
+    reviews,
+    bookings,
+  });
 }

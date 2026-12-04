@@ -1,9 +1,6 @@
-import { redirect } from "react-router-dom";
-
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function loginAction({ request }) {
-
   const formData = await request.formData();
   const loginData = {
     email: formData.get("email"),
@@ -17,13 +14,11 @@ export async function loginAction({ request }) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(loginData),
-      credentials: "include", // Include credentials for cookies
+      credentials: "include",
     });
-    
-    const data = await response.json();
 
-  // return data; // Return the data to the component for further processing
-   return data;
+    const data = await response.json();
+    return data;
   } catch (error) {
     console.error(error);
     throw new Response("Something went wrong", { status: 500 });

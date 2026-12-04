@@ -1,8 +1,8 @@
-class ExpressError extends Error {
-    constructor (statuscode,message){
-        super();
-        this.statuscode=statuscode;
-        this.message=message;
-    }
+export default class ExpressError extends Error {
+  constructor(statusCode, message) {
+    super(message);
+    this.statusCode = statusCode;
+    this.statuscode = statusCode;
+    this.name = "ExpressError";
+  }
 }
-module.exports=ExpressError;

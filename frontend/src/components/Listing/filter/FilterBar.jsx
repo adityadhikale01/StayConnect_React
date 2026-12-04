@@ -1,4 +1,4 @@
-import { Form } from "react-router";
+import { Form, useNavigate, useSubmit } from "react-router-dom";
 import {
   Search,
   House,
@@ -9,131 +9,121 @@ import {
   Hotel,
   TreePalm,
   Filter,
+  Heart,
 } from "lucide-react";
 
 import "./FilterBar.css";
-import { useNavigate } from "react-router-dom";
-export default function FilterBar() {
-   const navigate = useNavigate();
-   function handleReset() {
+
+const CATEGORIES = [
+  { id: "all", label: "All", value: "", Icon: House },
+  { id: "beach", label: "Beach", value: "Beach", Icon: Waves },
+  { id: "mountain", label: "Mountain", value: "Mountain", Icon: Mountain },
+  { id: "apartment", label: "Apartment", value: "Apartment", Icon: Building2 },
+  { id: "villa", label: "Villa", value: "Villa", Icon: Hotel },
+  { id: "camping", label: "Camping", value: "Camping", Icon: Tent },
+  { id: "farm", label: "Farm", value: "Farm", Icon: TreePalm },
+];
+
+export default function FilterBar({ filters = {} }) {
+  const navigate = useNavigate();
+  const submit = useSubmit();
+
+  function handleReset() {
     navigate("/listings");
   }
+
+  function handleAutoSubmit(event) {
+    submit(event.currentTarget.form);
+  }
+
+  function toggleSavedFilter() {
+    const params = new URLSearchParams(window.location.search);
+    if (filters.saved) {
+      params.delete("saved");
+    } else {
+      params.set("saved", "true");
+    }
+    const qs = params.toString();
+    navigate(qs ? `/listings?${qs}` : "/listings");
+  }
+
+  const formKey = JSON.stringify({
+    search: filters.search || "",
+    category: filters.category || "",
+    country: filters.country || "",
+    price: filters.price || 0,
+    guests: filters.guests || 0,
+    sort: filters.sort || "",
+  });
+
   return (
     <section className="filter-bar-container">
       <Form
+        key={formKey}
         className="filter-form"
         method="get"
         action="/listings"
       >
-        {/* ================= Search ================= */}
+        {filters.saved && <input type="hidden" name="saved" value="true" />}
 
+        {/* ================= Search ================= */}
         <div className="search-wrapper">
           <Search size={20} />
 
           <input
             type="text"
             name="search"
-            placeholder="Search destination or property..."
+            defaultValue={filters.search || ""}
+            placeholder="Search destination, city, or property..."
           />
 
-          <button
-            type="submit"
-            className="search-btn"
-          >
+          <button type="submit" className="search-btn">
             Search
           </button>
         </div>
 
         {/* ================= Categories ================= */}
-
         <div className="category-row">
-          <input
-            type="radio"
-            id="all"
-            name="category"
-            value=""
-            defaultChecked
-          />
-          <label htmlFor="all" className="category">
-            <House size={18} />
-            All
-          </label>
+          {CATEGORIES.map(({ id, label, value, Icon }) => (
+            <div key={id} className="category-chip-item">
+              <input
+                type="radio"
+                id={id}
+                name="category"
+                value={value}
+                defaultChecked={(filters.category || "") === value}
+                onChange={handleAutoSubmit}
+              />
+              <label htmlFor={id} className="category">
+                <Icon size={18} />
+                {label}
+              </label>
+            </div>
+          ))}
 
-          <input
-            type="radio"
-            id="beach"
-            name="category"
-            value="Beach"
-          />
-          <label htmlFor="beach" className="category">
-            <Waves size={18} />
-            Beach
-          </label>
-
-          <input
-            type="radio"
-            id="mountain"
-            name="category"
-            value="Mountain"
-          />
-          <label htmlFor="mountain" className="category">
-            <Mountain size={18} />
-            Mountain
-          </label>
-
-          <input
-            type="radio"
-            id="apartment"
-            name="category"
-            value="Apartment"
-          />
-          <label htmlFor="apartment" className="category">
-            <Building2 size={18} />
-            Apartment
-          </label>
-
-          <input
-            type="radio"
-            id="villa"
-            name="category"
-            value="Villa"
-          />
-          <label htmlFor="villa" className="category">
-            <Hotel size={18} />
-            Villa
-          </label>
-
-          <input
-            type="radio"
-            id="camping"
-            name="category"
-            value="Camping"
-          />
-          <label htmlFor="camping" className="category">
-            <Tent size={18} />
-            Camping
-          </label>
-
-          <input
-            type="radio"
-            id="farm"
-            name="category"
-            value="Farm"
-          />
-          <label htmlFor="farm" className="category">
-            <TreePalm size={18} />
-            Farm
-          </label>
+          <button
+            type="button"
+            className={`category saved-filter-pill ${filters.saved ? "is-active" : ""}`}
+            onClick={toggleSavedFilter}
+          >
+            <Heart
+              size={18}
+              fill={filters.saved ? "currentColor" : "none"}
+            />
+            Saved
+          </button>
         </div>
 
         {/* ================= Filters ================= */}
-
         <div className="filter-row">
-
           <div className="filter-group">
-            <label>Country</label>
-
-            <select name="country">
+            <label htmlFor="filter-country">Country</label>
+            <select
+              id="filter-country"
+              name="country"
+              defaultValue={filters.country || ""}
+              onChange={handleAutoSubmit}
+            >
               <option value="">All Countries</option>
               <option value="India">India</option>
               <option value="USA">USA</option>
@@ -144,9 +134,13 @@ export default function FilterBar() {
           </div>
 
           <div className="filter-group">
-            <label>Price</label>
-
-            <select name="price">
+            <label htmlFor="filter-price">Minimum Price</label>
+            <select
+              id="filter-price"
+              name="price"
+              defaultValue={filters.price ? String(filters.price) : ""}
+              onChange={handleAutoSubmit}
+            >
               <option value="">Any Price</option>
               <option value="1000">₹1,000+</option>
               <option value="3000">₹3,000+</option>
@@ -156,23 +150,31 @@ export default function FilterBar() {
           </div>
 
           <div className="filter-group">
-            <label>Guests</label>
-
-            <select name="guests">
-              <option value="">Guests</option>
-              <option value="1">1 Guest</option>
-              <option value="2">2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="5">5 Guests</option>
+            <label htmlFor="filter-guests">Guests</label>
+            <select
+              id="filter-guests"
+              name="guests"
+              defaultValue={filters.guests ? String(filters.guests) : ""}
+              onChange={handleAutoSubmit}
+            >
+              <option value="">Any Guests</option>
+              <option value="1">1+ Guest</option>
+              <option value="2">2+ Guests</option>
+              <option value="3">3+ Guests</option>
+              <option value="4">4+ Guests</option>
+              <option value="5">5+ Guests</option>
               <option value="6">6+ Guests</option>
             </select>
           </div>
 
           <div className="filter-group">
-            <label>Sort By</label>
-
-            <select name="sort">
+            <label htmlFor="filter-sort">Sort By</label>
+            <select
+              id="filter-sort"
+              name="sort"
+              defaultValue={filters.sort || ""}
+              onChange={handleAutoSubmit}
+            >
               <option value="">Recommended</option>
               <option value="priceLow">Price : Low to High</option>
               <option value="priceHigh">Price : High to Low</option>
@@ -180,32 +182,23 @@ export default function FilterBar() {
               <option value="newest">Newest</option>
             </select>
           </div>
-
         </div>
 
         {/* ================= Buttons ================= */}
-
         <div className="filter-actions">
-
-        <button
-          type="button"
-          className="reset-btn"
-          onClick={handleReset}
-        >
-          Reset
-        </button>
-
-
           <button
-            type="submit"
-            className="apply-btn"
+            type="button"
+            className="reset-btn"
+            onClick={handleReset}
           >
+            Reset
+          </button>
+
+          <button type="submit" className="apply-btn">
             <Filter size={18} />
             Apply Filters
           </button>
-
         </div>
-
       </Form>
     </section>
   );

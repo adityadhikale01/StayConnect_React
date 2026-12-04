@@ -20,7 +20,7 @@
 .listing-title{
     font-size:2rem;
     font-weight:700;
-    color:#4b4747;
+    color:#0f172a;
     line-height:1.25;
     margin:0;
 }
@@ -38,30 +38,45 @@
     align-items:center;
     gap:6px;
 
-    padding:9px 15px;
+    padding:9px 16px;
 
-    background:#757272;
+    background:#ffffff;
+    color:#1e293b;
 
-    border:1px solid #dedede;
+    border:1px solid #cbd5e1;
 
     border-radius:30px;
 
     cursor:pointer;
 
-    font-size:.95rem;
+    font-size:.92rem;
 
-    font-weight:500;
+    font-weight:600;
 
     transition:.25s;
 }
 
 .action-btn:hover{
-
-    background:#f5f5f5;
-
+    background:#f8fafc;
+    border-color:#94a3b8;
     transform:translateY(-2px);
+    box-shadow:0 6px 16px rgba(15,23,42,.08);
+}
 
-    box-shadow:0 6px 16px rgba(0,0,0,.08);
+.action-btn--saved {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #e11d48;
+}
+
+.reviews-link-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 /* ---------- Bottom ---------- */

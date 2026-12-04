@@ -20,6 +20,10 @@
     margin-top: 5rem;
 }
 
+.footer.footer--flush {
+    margin-top: 0;
+}
+
 .social-links a:hover {
     background: #FF385C;
 }

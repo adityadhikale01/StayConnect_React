@@ -8,12 +8,15 @@ const validateUser = (req, res, next) => {
   });
 
   if (error) {
+    const errors = error.details.map((err) => ({
+      field: err.path[0],
+      message: err.message,
+    }));
+
     return res.status(400).json({
       success: false,
-      errors: error.details.map((err) => ({
-        field: err.path[0],
-        message: err.message,
-      })),
+      message: errors[0]?.message || "Validation failed.",
+      errors,
     });
   }
 

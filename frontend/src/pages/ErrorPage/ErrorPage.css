@@ -1,33 +1,92 @@
+.error-page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .error-page {
-  min-height: 80vh;
+  flex: 1;
+  min-height: 70vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 16px;
   text-align: center;
-  padding: 20px;
+  padding: 110px 20px 40px;
+}
+
+.error-code-pill {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #ff385c15;
+  color: #ff385c;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
 }
 
 .error-page h1 {
-  font-size: 3rem;
-  color: #e63946;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #0f172a;
+  font-weight: 800;
 }
 
 .error-page p {
-  max-width: 500px;
-  color: #555;
-  font-size: 1.1rem;
+  max-width: 520px;
+  color: #64748b;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.error-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.home-btn,
+.error-explore-btn,
+.error-back-btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
 }
 
 .home-btn {
   background: #2563eb;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
-  text-decoration: none;
+  color: #ffffff;
+  border: none;
 }
 
 .home-btn:hover {
   background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.error-explore-btn {
+  background: #ff385c;
+  color: #ffffff;
+  border: none;
+}
+
+.error-explore-btn:hover {
+  background: #e11d48;
+  transform: translateY(-2px);
+}
+
+.error-back-btn {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.error-back-btn:hover {
+  background: #f1f5f9;
 }

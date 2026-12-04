@@ -5,7 +5,6 @@ export default function listingReviewsStats(listing) {
 
         listing.reviews.forEach((review) => {
             totalReviews++;
-            console.log("review.rating", review.rating);
             totalRating += review.rating;
         });
     

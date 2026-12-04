@@ -1,27 +1,63 @@
+import mongoose from "mongoose";
 import Review from "../reviews/reviewModel.js";
 import Listing from "../listings/listingModel.js";
 
- async function createReview(req, res) {
-  const { rating, comment } = req.body;
+async function createReview(req, res) {
   const { id } = req.params;
-    console.log("till here");
-    console.log(id);
+  const rating = Number(req.body?.rating);
+  const comment = typeof req.body?.comment === "string" ? req.body.comment.trim() : "";
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid listing ID.",
+    });
+  }
+
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
+    return res.status(400).json({
+      success: false,
+      message: "Rating must be a number between 1 and 5.",
+    });
+  }
+
+  if (!comment || comment.length > 1000) {
+    return res.status(400).json({
+      success: false,
+      message: "Review comment is required and cannot exceed 1000 characters.",
+    });
+  }
+
+  const listingExists = await Listing.findById(id).select("_id").lean();
+  if (!listingExists) {
+    return res.status(404).json({
+      success: false,
+      message: "Listing not found.",
+    });
+  }
+
   const review = await Review.create({
     rating,
     comment,
     listing: id,
     user: req.user.id,
   });
-  console.log(req.user.id);
 
-  const listing = await Listing.findById(id);
-  console.log("review created", review);
-  listing.reviews.push(review._id);
+  const updatedListing = await Listing.findByIdAndUpdate(
+    id,
+    { $push: { reviews: review._id } },
+    { new: true }
+  );
 
-  const updatedListing =  await listing.save();
- 
+  if (!updatedListing) {
+    await Review.findByIdAndDelete(review._id);
+    return res.status(404).json({
+      success: false,
+      message: "Listing not found.",
+    });
+  }
 
-  res.status(201).json({
+  return res.status(201).json({
     success: true,
     message: "Review created successfully",
     updatedListing,
@@ -29,20 +65,31 @@ import Listing from "../listings/listingModel.js";
 }
 
 async function deleteReview(req, res) {
-  const { reviewId } = req.params;
-  console.log("reach here");
-  await Listing.findByIdAndUpdate(req.params.id, {
-    $pull: {
-      reviews: reviewId,
-    },
-  })
-  await Review.findByIdAndDelete(reviewId);
- 
-  res.status(200).json({
+  const { id, reviewId } = req.params;
+
+  if (
+    !mongoose.Types.ObjectId.isValid(id) ||
+    !mongoose.Types.ObjectId.isValid(reviewId)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid listing or review ID.",
+    });
+  }
+
+  await Promise.all([
+    Listing.findByIdAndUpdate(id, {
+      $pull: {
+        reviews: reviewId,
+      },
+    }),
+    Review.findByIdAndDelete(reviewId),
+  ]);
+
+  return res.status(200).json({
     success: true,
     message: "Review deleted successfully",
   });
 }
 
-
-export {createReview,deleteReview};
+export { createReview, deleteReview };

@@ -80,10 +80,13 @@ const listingSchema = new schema(
         timestamps: true,
     }
 );
-// delete reviews when listing is deleted when mongoose calls middleware findOneAndDelete
+// delete reviews and bookings when listing is deleted when mongoose calls middleware findOneAndDelete
 listingSchema.post("findOneAndDelete", async function (doc) {
     if (doc) {
         await Review.deleteMany({_id:{$in:doc.reviews}});
+        if (mongoose.models.Booking) {
+            await mongoose.models.Booking.deleteMany({ listing: doc._id });
+        }
     }
 });
 

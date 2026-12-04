@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "./FeaturedSection.css";
+import { prefetchListings } from "../../../utils/listingsCache.js";
 
 const featuredDestinations = [
     {
@@ -71,9 +72,8 @@ function FeaturedSection() {
         <article
             key={destination.name}
             className="destination-card"
-            onClick={() =>
-                navigate(`/listings?search=${destination.name}`)
-            }
+            onMouseEnter={() => prefetchListings()}
+            onClick={() => handleDestinationClick(destination.name)}
         >
             <img
                 src={destination.image}

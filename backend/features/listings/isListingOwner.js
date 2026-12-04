@@ -1,7 +1,15 @@
+import mongoose from "mongoose";
 import Listing from "./listingModel.js";
 
 export async function isListingOwner(req, res, next) {
   const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid listing ID.",
+    });
+  }
 
   const listing = await Listing.findById(id);
 
@@ -11,7 +19,7 @@ export async function isListingOwner(req, res, next) {
       message: "Listing not found",
     });
   }
-  console.log(listing.owner.toString());
+
   if (listing.owner.toString() !== req.user.id) {
     return res.status(403).json({
       success: false,
@@ -19,6 +27,6 @@ export async function isListingOwner(req, res, next) {
     });
   }
 
-  req.listing = listing; // optional, reuse it later
+  req.listing = listing;
   next();
 }

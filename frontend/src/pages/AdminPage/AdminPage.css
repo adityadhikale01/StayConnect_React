@@ -1,9 +1,11 @@
+.admin-page {
+  width: min(1400px, 92%);
+  margin: 2rem auto 4rem;
+}
+
 .stats-grid {
-    display: grid;
-
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-
-    gap: 1.5rem;
-
-    margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }

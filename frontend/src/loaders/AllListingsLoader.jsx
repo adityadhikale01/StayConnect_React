@@ -1,47 +1,43 @@
-const API_URL = import.meta.env.VITE_API_URL;
 import { filterLogic } from "../utils/filterLogic.jsx";
+import {
+  fetchListingsFromServer,
+  getListingsCacheState,
+} from "../utils/listingsCache.js";
 
 export async function AllListingsLoader({ request }) {
+  const url = new URL(request.url);
+  const params = {
+    search: url.searchParams.get("search") || "",
+    location: url.searchParams.get("location") || "",
+    category: url.searchParams.get("category") || "",
+    country: url.searchParams.get("country") || "",
+    guests: Number(url.searchParams.get("guests")) || 0,
+    price: Number(url.searchParams.get("price")) || 0,
+    sort: url.searchParams.get("sort") || "",
+    checkIn: url.searchParams.get("checkIn") || "",
+    checkOut: url.searchParams.get("checkOut") || "",
+    saved: url.searchParams.get("saved") === "true",
+  };
 
-    const url = new URL(request.url);
-    const params = {
-        search: url.searchParams.get("search") || "",
-        location: url.searchParams.get("location") || "",
-        category: url.searchParams.get("category") || "",
-        country: url.searchParams.get("country") || "",
-        guests: Number(url.searchParams.get("guests")) || 0,
-        price: Number(url.searchParams.get("price")) || 0,
-        sort: url.searchParams.get("sort") || ""
+  const { cachedListings, hasCache, isFresh } = getListingsCacheState();
+
+  if (hasCache) {
+    if (!isFresh) {
+      fetchListingsFromServer().catch(() => null);
+    }
+
+    return {
+      listingsData: filterLogic(params, cachedListings),
+      filters: params,
     };
+  }
 
-try {
-    console.log("fetchings listings");
+  const listingsData = fetchListingsFromServer().then((listings) =>
+    filterLogic(params, listings)
+  );
 
-    const response= await fetch(`${API_URL}/listings`, {
-    method: "GET",
-    headers: {
-        "Content-Type": "application/json",
-    },
-    
-    } );
-    if (!response.ok) {
-        throw new Error("Failed to fetch listings");
-    }
-    const result = await response.json();
-    const listings = result.listings;
-    const filteredListings = filterLogic(params, listings);
-
-    return { 
-
-        listings: filteredListings,
-        filters: params
-    };
-
-} catch (error) {
-    if (error instanceof Response) {
-    throw error;
-    }
-    throw new Error("Server is currently unavailable. Please try again later.");
-  
-    }
+  return {
+    listingsData,
+    filters: params,
+  };
 }

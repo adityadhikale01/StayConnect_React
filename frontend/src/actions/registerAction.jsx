@@ -1,8 +1,11 @@
 import { redirect } from "react-router-dom";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function registerAction({ request }) {
   const formData = await request.formData();
+  const url = new URL(request.url);
+  const redirectTo = url.searchParams.get("redirect");
 
   const userData = {
     name: formData.get("name"),
@@ -10,32 +13,38 @@ export async function registerAction({ request }) {
     password: formData.get("password"),
   };
 
-  // API call to register the user
-  const response= await fetch(`${API_URL}/users/register`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(userData),
-  });
+  try {
+    const response = await fetch(`${API_URL}/users/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
 
-  // If the response is not successful, no redirect
-  //Status code 400 indicates validation errors, so we handle it separately
-  if (response.status === 400) {
-    const errorData = await response.json();
-    errorData.succesfulRedirect = false; // Indicate that the redirect should not happen
-    return errorData; // Return the validation errors to the component
-  }
+    if (response.status === 400) {
+      const errorData = await response.json();
+      errorData.succesfulRedirect = false;
+      return errorData;
+    }
 
-  // Other server errors
-  if (!response.ok) {
-    throw new Response("Something went wrong", {
-      status: response.status,
+    if (!response.ok) {
+      throw new Response("Something went wrong", {
+        status: response.status,
+      });
+    }
+
+    await response.json();
+    const loginTarget = redirectTo
+      ? `/login?registered=true&redirect=${encodeURIComponent(redirectTo)}`
+      : "/login?registered=true";
+    return redirect(loginTarget);
+  } catch (error) {
+    if (error instanceof Response) {
+      throw error;
+    }
+    throw new Error("Server is currently unavailable. Please try again later.", {
+      cause: error,
     });
   }
-
-  // If the response is successful, redirect to the login page
-
-  const data=await response.json();
-  return redirect("/login");
 }

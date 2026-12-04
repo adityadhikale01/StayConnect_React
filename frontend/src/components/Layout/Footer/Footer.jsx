@@ -12,9 +12,9 @@ import {
 } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
-function Footer() {
+function Footer({ flushTop = false }) {
     return (
-        <footer className="footer">
+        <footer className={`footer ${flushTop ? "footer--flush" : ""}`}>
             <div className="container">
 
                 <div className="footer-grid">

@@ -6,7 +6,11 @@ function ProtectedRoute({ children }) {
   const location = useLocation();
 
   if (loading) {
-    return <div>Loading...</div>; // or your spinner
+    return (
+      <div style={{ minHeight: "60vh", display: "grid", placeItems: "center", color: "#64748b", fontWeight: 600 }}>
+        Loading...
+      </div>
+    );
   }
 
   if (!isAuthenticated) {

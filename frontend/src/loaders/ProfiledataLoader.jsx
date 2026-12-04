@@ -3,34 +3,36 @@ import { fetchWithAuth } from "../auth/fetchWithAuth";
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function ProfiledataLoader() {
-    try {
-        const response = await fetchWithAuth(`${API_URL}/users/profile`, {
-            method: "GET",
-        });
+  try {
+    const response = await fetchWithAuth(`${API_URL}/users/profile`, {
+      method: "GET",
+    });
 
-        // If refresh failed, fetchWithAuth already redirected.
-        if (!response) return null;
+    if (!response) return null;
 
-        const data = await response.json();
+    const data = await response.json();
 
-        if (!response.ok) {
-            throw new Response(data.message || "Failed to load profile.", {
-                status: response.status,
-                statusText: response.statusText,
-            });
-        }
-       
-        return {
-            user: data.user,
-            listings: data.listings,
-            hostStats: data.hostStats,
-        };
-    } catch (error) {
-        if (error instanceof Response) {
-            throw error;
-        }
-        throw new Error(
-            "Unable to connect to the server. Please try again later."
-        );
+    if (!response.ok) {
+      throw new Response(data.message || "Failed to load profile.", {
+        status: response.status,
+        statusText: response.statusText,
+      });
     }
+
+    return {
+      user: data.user,
+      listings: data.listings || [],
+      hostStats: data.hostStats || { totalReviews: 0, averageRating: 0 },
+      bookings: data.bookings || [],
+      hostBookings: data.hostBookings || [],
+    };
+  } catch (error) {
+    if (error instanceof Response) {
+      throw error;
+    }
+    throw new Error(
+      "Unable to connect to the server. Please try again later.",
+      { cause: error }
+    );
+  }
 }

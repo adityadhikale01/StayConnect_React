@@ -159,17 +159,27 @@
 }
 
 .category-row input:checked + .category {
-
     background: #2563eb;
-
     border-color: #2563eb;
-
     color: white;
 }
 
 .category-row input:checked + .category svg {
-
     color: white;
+}
+
+.category-chip-item {
+    display: contents;
+}
+
+.saved-filter-pill.is-active {
+    background: #ff385c;
+    border-color: #ff385c;
+    color: #ffffff;
+}
+
+.saved-filter-pill.is-active svg {
+    color: #ffffff;
 }
 
 /* ===========================

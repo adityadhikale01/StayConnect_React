@@ -1,8 +1,19 @@
+import mongoose from "mongoose";
 import Review from "./reviewModel.js";
 
 export async function isReviewOwner(req, res, next) {
-  const { reviewId } = req.params;
-  console.log("reviewId", reviewId);
+  const { id, reviewId } = req.params;
+
+  if (
+    !mongoose.Types.ObjectId.isValid(id) ||
+    !mongoose.Types.ObjectId.isValid(reviewId)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid listing or review ID.",
+    });
+  }
+
   const review = await Review.findById(reviewId);
 
   if (!review) {
@@ -11,9 +22,7 @@ export async function isReviewOwner(req, res, next) {
       message: "Review not found",
     });
   }
-  console.log("review.user.toString()", review.user.toString());
-  console.log("req.user.id", req.user.id);
-  console.log(review);
+
   if (review.user.toString() !== req.user.id) {
     return res.status(403).json({
       success: false,

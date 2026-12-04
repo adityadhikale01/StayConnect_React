@@ -157,26 +157,21 @@
 @media (max-width: 768px) {
 
     .search-bar {
-
         flex-direction: column;
-
         border-radius: 18px;
-        display:none;
-/*  display none remove the search bar */
-    }
-
-    .search-item {
-
-        width: 100%;
-
         padding: 14px;
     }
 
-    .search-btn {
-
+    .search-item {
         width: 100%;
+        padding: 12px 14px;
+        background: #f8fafc;
+        border-radius: 12px;
+    }
 
-        padding: 16px;
+    .search-btn {
+        width: 100%;
+        padding: 15px;
     }
 
 }
